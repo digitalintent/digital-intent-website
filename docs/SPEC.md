@@ -195,6 +195,7 @@ An entry per person beside a map of BC, with data in `content/team.ts`, schema-v
 - A member who also calls other starting regions home can list them. The map marks and outlines every region they list, while the line under their name shows the home city only, so their bio says why.
 - Optional, under "More about": where they work and what they do, where they went to school (each with the organization's logo, self-hosted and used with permission), a short bio and one external link.
 - The map outlines the school districts around each starting region (SD 73 for Kamloops; SD 61, 62 and 63 for Victoria; SD 39 for Vancouver), kept to the districts we can reasonably reach.
+- Optional: a work email on the organization's domain, shown only with the member's agreement.
 - Not shown: personal email, phone, or regional lead designation (pending board decision D14).
 - Photo slots use placeholders until original portraits are shot.
 - A team member's details are committed only after that member has agreed to them. Git history is public and permanent, so a draft that is later removed is still published.
@@ -314,7 +315,7 @@ Fixed regardless of stack:
 - No database in Phases 0 to 2.
 - `.ca` domain: `digitalintent.ca` (D2).
 - $0 per month operating cost target; only the domain is paid.
-- Until launch, the production and preview deploys sit behind Cloudflare Access (free tier), so only allowlisted team members can see them (D23). This is account configuration, not code. Never commit the allowlist or team email addresses. At launch, Access comes off the production domain; it may stay on previews.
+- Until launch, the production and preview deploys sit behind Cloudflare Access (free tier), so only allowlisted team members can see them (D23). This is account configuration, not code. Never commit the allowlist or the addresses on it. At launch, Access comes off the production domain; it may stay on previews.
 
 ### 8.2 Look, feel and motion
 

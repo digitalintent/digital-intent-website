@@ -1,5 +1,6 @@
 // Schema for team member entries (content/team.ts, SPEC 7.3).
 import { z } from 'astro/zod';
+import { brand } from '../brand/brand.config';
 
 const logo = z.union([
   z.strictObject({
@@ -35,7 +36,7 @@ const organization = z.strictObject({
 });
 
 // Strict: unknown fields fail the build, so a personal email or phone number
-// cannot be added by accident (D14).
+// cannot be added by accident. Only an address on our own domain is allowed.
 export const teamMemberSchema = z.strictObject({
   name: z.string().min(1),
   photo,
@@ -82,6 +83,16 @@ export const teamMemberSchema = z.strictObject({
     )
     .min(1)
     .max(2)
+    .optional(),
+  /**
+   * Their work address on our domain, shown under the focus. Only with the
+   * member's agreement; never a personal address.
+   */
+  email: z
+    .email()
+    .refine((value) => value.endsWith(`@${brand.domain}`), {
+      message: `Team email must be an @${brand.domain} address`,
+    })
     .optional(),
   /** More about them, in a short paragraph or two (blank line between). */
   bio: z.string().min(1).optional(),

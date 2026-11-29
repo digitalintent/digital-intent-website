@@ -21,6 +21,8 @@ export const team = teamSchema.parse([
     },
     role: 'Executive Director',
     place: 'Vancouver',
+    // Shared with Reed's agreement, Nov 29, 2026.
+    email: 'reed@digitalintent.ca',
     alsoIn: ['Kamloops', 'Victoria'],
     // Bio approved by Reed as a first version, Nov 26, 2026.
     focus:
