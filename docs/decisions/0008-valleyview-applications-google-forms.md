@@ -25,9 +25,11 @@ Option 1.
 
 - The application is a Google Form owned by the organization's Google Workspace, not a personal account. Responses and their spreadsheet stay in that Workspace.
 - Only the grant team (team and board members who run the grant) can open the form's responses.
-- `/valleyview` links out to the form. The link lives in `content/valleyview.ts` as `current.apply.url`; until it is set, the page shows the pending text. Home links to `/valleyview`, never to the form.
+- `/valleyview` links out to the form. The link lives in `content/valleyview.ts` as `current.apply.url`; until it is set, the page shows the pending text. For now Home links to `/valleyview` rather than to the form; this is current practice, not a rule.
 - The form has no file upload question, because Google Forms then requires applicants to sign in to a Google account. Applicants share links instead, or email files to the Valleyview address.
 - Reapplying means sending a new response. The form asks whether this is an updated application.
+- Applications close March 5, 2027.
+- Applications are deleted at the end of the school year they were sent in. Before that, the grant team contacts each applicant, who can ask for a copy or ask us to keep their application, for example the recipient or anyone who wants to keep working with us or get mentorship. A kept application stays until its applicant asks for it to be deleted.
 - The form opens with a short privacy notice: who reads applications, where Google stores them, how long we keep them and how to ask for them to be deleted. The Privacy page lists Google Forms under services we link to.
 
 ## Consequences

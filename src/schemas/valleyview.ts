@@ -60,12 +60,14 @@ export const valleyviewSchema = z.strictObject({
     /**
      * How and when to apply. `url` is the outbound link to the application
      * form (record 0008); until it is set, `pending` holds its place.
+     * `linkNote` sits under the link and says where it goes.
      */
     apply: z.strictObject({
       heading: text,
       text,
       pending: text,
       linkLabel: text,
+      linkNote: text,
       url: z.string().url().startsWith('https://').optional(),
     }),
     faq: z.array(z.strictObject({ question: text, answer: text })).min(1),
@@ -75,6 +77,10 @@ export const valleyviewSchema = z.strictObject({
       link: z.strictObject({ label: text, href: z.string().startsWith('/') }),
     }),
     privacy: text,
+    privacyLink: z.strictObject({
+      label: text,
+      href: z.string().startsWith('/'),
+    }),
   }),
 });
 

@@ -219,8 +219,8 @@ export const home = homeSchema.parse({
       draft: false,
     },
 
-    // The Valleyview band (#66): Digital, for students. It links to the
-    // grant page, never to the application form (record 0008).
+    // The Valleyview band (#66): Digital, for students. For now it links to
+    // the grant page rather than straight to the application form.
     valleyview: {
       year: 'year 2',
       yearNote: '2026/27',

@@ -9,8 +9,8 @@
 // names our privacy officer, at the privacy alias in brand config.
 //
 // Valleyview applications use a Google Form in our Google Workspace (D5,
-// record 0008), listed under linked. Draft by Claude, November 30, 2026:
-// needs Reed's approval before merge (SPEC 12.5).
+// record 0008), listed under linked. Retention set by Reed, November 30,
+// 2026. Draft by Claude: needs Reed's approval before merge (SPEC 12.5).
 //
 // Page view counting (D7) is a stretch goal and not built, so it is not
 // mentioned. If it ships (#17), add it here before it goes live: the tool and
@@ -109,7 +109,7 @@ export const privacy = privacySchema.parse({
         when: 'If you apply for the Valleyview grant',
         name: 'Google Forms',
         description:
-          'The Valleyview application is a Google Form in our own Google Workspace account. We ask only for what we need to understand you and your idea. Only the grant team, the team and board members who run the grant, can read applications. You can ask us to see, correct or delete your application at any time.',
+          'The Valleyview application is a Google Form in our own Google Workspace account. We ask only for what we need to understand you and your idea. Only the grant team, the team and board members who run the grant, can read applications. We delete applications at the end of the school year you apply in. Before we do, we contact you: you can ask for a copy, or ask us to keep your application if you want to keep working with us, as the recipient or for mentorship. We then keep it until you ask us to delete it. You can ask us to see, correct or delete your application at any time.',
         stored:
           'Google LLC, in our Google Workspace. Google stores it in its data centres in the United States and other countries.',
         notice: {

@@ -224,11 +224,20 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
         <h3>{current.apply.heading}</h3>
         <p>{current.apply.text}</p>
         {current.apply.url ? (
-          <p>
-            <a class="apply-link" href={current.apply.url}>
-              {current.apply.linkLabel}
-            </a>
-          </p>
+          <>
+            <p>
+              <a
+                class="apply-link"
+                href={current.apply.url}
+                aria-describedby="apply-link-note"
+              >
+                {current.apply.linkLabel}
+              </a>
+            </p>
+            <p id="apply-link-note" class="apply-note">
+              {current.apply.linkNote}
+            </p>
+          </>
         ) : (
           <p class="apply-slot">{current.apply.pending}</p>
         )}
@@ -260,7 +269,10 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
           <p>
             Questions? Email us at <EmailLink />.
           </p>
-          <p>{current.privacy}</p>
+          <p>
+            {current.privacy}{' '}
+            <a href={current.privacyLink.href}>{current.privacyLink.label}</a>.
+          </p>
         </div>
       </div>
     </section>
@@ -609,6 +621,12 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
 
   .apply-link:hover {
     text-decoration: underline;
+  }
+
+  .apply-note {
+    margin-block-start: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
 
   /* FAQ */

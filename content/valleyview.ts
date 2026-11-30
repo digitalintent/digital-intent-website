@@ -78,7 +78,7 @@ export const valleyview = valleyviewSchema.parse({
     ],
     timeline: [
       { when: 'December 1, 2026', what: 'Applications open' },
-      { when: 'Early March', what: 'Applications close' },
+      { when: 'March 5, 2027', what: 'Applications close', date: '2027-03-05' },
       { when: 'Late March', what: 'Shortlist notified' },
       { when: 'Last week of April', what: 'Conversations at Valleyview' },
       { when: 'May', what: 'Recipient notified' },
@@ -112,12 +112,14 @@ export const valleyview = valleyviewSchema.parse({
       },
     ],
     apply: {
-      heading: 'Applications open December 1',
-      text: 'Applications are open from December 1, 2026 to early March. We read them as they come in and get back to each applicant with feedback, so applying early means hearing from us sooner, with time to make your application stronger. A rough idea is enough to start.',
+      heading: 'Apply by March 5, 2027',
+      text: 'Applications are open from December 1, 2026 to March 5, 2027. We read them as they come in and get back to each applicant with feedback, so applying early means hearing from us sooner, with time to make your application stronger. A rough idea is enough to start.',
       pending: 'The link to the application will be here when it opens.',
       linkLabel: 'Open the application form',
-      // The Google Form's share link (record 0008). Leave unset until the
-      // form is live; the page shows `pending` until then.
+      linkNote: 'Opens on Google Forms. You don’t need a Google account.',
+      // The Google Form's share link (record 0008). Remove it to show
+      // `pending` instead.
+      url: 'https://forms.gle/ZmKN2Ff4pegM64T9A',
     },
     faq: [
       {
@@ -186,6 +188,10 @@ export const valleyview = valleyviewSchema.parse({
       link: { label: 'Read more about them on our team page', href: '/team/' },
     },
     privacy:
-      'We only ask for what we need to understand you and your idea. Applications are stored in our Google Workspace and read only by the grant team. Our privacy page explains more.',
+      'We only ask for what we need to understand you and your idea. Applications are stored in our Google Workspace and read only by the grant team. We delete them at the end of the school year, unless you ask us to keep yours.',
+    privacyLink: {
+      label: 'How we handle applications',
+      href: '/privacy/',
+    },
   },
 });
