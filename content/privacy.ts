@@ -111,7 +111,7 @@ export const privacy = privacySchema.parse({
         description:
           'The Valleyview application is a Google Form in our own Google Workspace account. We ask only for what we need to understand you and your idea. Only the grant team, the team and board members who run the grant, can read applications. We delete applications at the end of the school year you apply in. Before we do, we contact you: you can ask for a copy, or ask us to keep your application if you want to keep working with us, as the recipient or for mentorship. We then keep it until you ask us to delete it. You can ask us to see, correct or delete your application at any time.',
         stored:
-          'Google LLC, in our Google Workspace. Google stores it in its data centres in the United States and other countries.',
+          'Google LLC, in our Google Workspace. Google decides where to store it, most likely in the United States or Europe.',
         notice: {
           label: 'Google privacy policy',
           href: 'https://policies.google.com/privacy',

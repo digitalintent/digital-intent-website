@@ -76,7 +76,8 @@ export const valleyviewSchema = z.strictObject({
       text,
       link: z.strictObject({ label: text, href: z.string().startsWith('/') }),
     }),
-    privacy: text,
+    /** What applicants need to know about their data, one paragraph each. */
+    privacy: z.array(text).min(1),
     privacyLink: z.strictObject({
       label: text,
       href: z.string().startsWith('/'),

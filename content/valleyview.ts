@@ -174,7 +174,7 @@ export const valleyview = valleyviewSchema.parse({
       {
         question: 'I’m in Grade 11. Can I apply?',
         answer:
-          'Not this year. This grant is for Grade 12 students graduating in June 2027.',
+          'You can’t receive the grant this year: it’s for Grade 12 students graduating in June 2027. But you can still apply, and the grant team will give you feedback on your idea.',
       },
       {
         question: 'How do I share sketches, a prototype or a letter?',
@@ -187,10 +187,17 @@ export const valleyview = valleyviewSchema.parse({
       text: 'The Valleyview Social Innovation Grant was founded in 2025 by Reed McIlwain and Keaton Allan. It is now a program of the {organization}.',
       link: { label: 'Read more about them on our team page', href: '/team/' },
     },
-    privacy:
-      'We only ask for what we need to understand you and your idea. Applications are stored in our Google Workspace and read only by the grant team. We delete them at the end of the school year, unless you ask us to keep yours.',
+    // Everything that matters for applicants is here; the Privacy page has the
+    // full picture. Keep the two in step. Draft by Claude, November 30, 2026:
+    // needs Reed's approval before merge (SPEC 12.5).
+    privacy: [
+      'We only ask for what we need to understand you and your idea. Only the grant team, the team and board members who run the grant, can read applications.',
+      'The application is a Google Form in our Google Workspace account. Google decides where to store it, most likely in the United States or Europe.',
+      'We delete applications at the end of the school year. Before we do, we’ll contact you: you can ask for a copy, or ask us to keep your application if you want to keep working with us, as the recipient or for mentorship.',
+      'You can ask us to see, correct or delete your application at any time. Just email us.',
+    ],
     privacyLink: {
-      label: 'How we handle applications',
+      label: 'Read our privacy page for the full picture',
       href: '/privacy/',
     },
   },

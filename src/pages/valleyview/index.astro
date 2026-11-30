@@ -269,9 +269,11 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
           <p>
             Questions? Email us at <EmailLink />.
           </p>
+          {current.privacy.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
           <p>
-            {current.privacy}{' '}
-            <a href={current.privacyLink.href}>{current.privacyLink.label}</a>.
+            <a href={current.privacyLink.href}>{current.privacyLink.label}</a>
           </p>
         </div>
       </div>
