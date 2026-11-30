@@ -56,7 +56,7 @@ export const valleyview = valleyviewSchema.parse({
     steps: [
       {
         title: 'Apply online',
-        text: 'Fill out the online application and attach anything that helps us see your idea: sketches, screenshots, writing, a prototype, a letter from someone who knows you. No transcript needed.',
+        text: 'Fill out the online application and share links to anything that helps us see your idea: sketches, screenshots, writing, a prototype, a letter from someone who knows you. No transcript needed.',
       },
       {
         title: 'Hear back',
@@ -115,6 +115,9 @@ export const valleyview = valleyviewSchema.parse({
       heading: 'Applications open December 1',
       text: 'Applications are open from December 1, 2026 to early March. We read them as they come in and get back to each applicant with feedback, so applying early means hearing from us sooner, with time to make your application stronger. A rough idea is enough to start.',
       pending: 'The link to the application will be here when it opens.',
+      linkLabel: 'Open the application form',
+      // The Google Form's share link (record 0008). Leave unset until the
+      // form is live; the page shows `pending` until then.
     },
     faq: [
       {
@@ -155,6 +158,27 @@ export const valleyview = valleyviewSchema.parse({
         question: 'Does the project have to be finished in a year?',
         answer: 'No. It can be the first steps of something much bigger.',
       },
+      {
+        question:
+          'I’m moving away for school after I graduate. Can I still apply?',
+        answer:
+          'Yes. Where you’ll be does factor into our decision, so tell us how you’d keep working on your project and stay in touch with your mentors from wherever you’re going.',
+      },
+      {
+        question: 'Can I apply more than once?',
+        answer:
+          'Yes. If you apply early, we’ll send you feedback, and you can send an updated application any time before the deadline.',
+      },
+      {
+        question: 'I’m in Grade 11. Can I apply?',
+        answer:
+          'Not this year. This grant is for Grade 12 students graduating in June 2027.',
+      },
+      {
+        question: 'How do I share sketches, a prototype or a letter?',
+        answer:
+          'Put a link to it in the application, like a shared Google Drive file or a video link. If you can’t make a link, email it to us at the Valleyview address below.',
+      },
     ],
     // Founders confirmed by Reed, November 26, 2026.
     founders: {
@@ -162,6 +186,6 @@ export const valleyview = valleyviewSchema.parse({
       link: { label: 'Read more about them on our team page', href: '/team/' },
     },
     privacy:
-      'We only ask for what we need to understand you and your idea. Applications are read only by the grant team.',
+      'We only ask for what we need to understand you and your idea. Applications are stored in our Google Workspace and read only by the grant team. Our privacy page explains more.',
   },
 });

@@ -1,7 +1,8 @@
 ---
 // Valleyview grant home (SPEC 7.4, decision record 0006). Reads top to
 // bottom: the bigger picture (pillar 4), past recipients, then this year's
-// grant and how to apply. The apply link is added when applications open.
+// grant and how to apply. The apply link goes to the outside Google Form
+// (record 0008) once `current.apply.url` is set.
 import { Picture } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import { valleyview } from '../../../content/valleyview';
@@ -222,7 +223,15 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
       <div class="band apply" data-theme="digital">
         <h3>{current.apply.heading}</h3>
         <p>{current.apply.text}</p>
-        <p class="apply-slot">{current.apply.pending}</p>
+        {current.apply.url ? (
+          <p>
+            <a class="apply-link" href={current.apply.url}>
+              {current.apply.linkLabel}
+            </a>
+          </p>
+        ) : (
+          <p class="apply-slot">{current.apply.pending}</p>
+        )}
       </div>
 
       {/* Questions on the left; who runs it and how to reach us on the right. */}
@@ -582,6 +591,24 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     color: var(--color-text-muted);
+  }
+
+  /* Outbound link to the application form (record 0008). Accent on accent
+     text is the Digital world's highest-contrast pair. */
+  .apply-link {
+    display: inline-block;
+    margin-block-start: var(--space-4);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .apply-link:hover {
+    text-decoration: underline;
   }
 
   /* FAQ */

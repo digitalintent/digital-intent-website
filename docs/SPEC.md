@@ -95,7 +95,7 @@ Valleyview depends on this date. Promotion to students and application intake, p
 - The automated quality suite in section 9.3.
 - Agent skills (section 12.6).
 - Named analytics events (section 10).
-- Valleyview automatic page status (section 7.4). The application link is not tied to a phase: it ships as soon as D5 is decided, at launch if that is possible.
+- Valleyview automatic page status (section 7.4). The application link is not tied to a phase: it ships when the form is live (D5, record 0008).
 - Funding page (section 7.5), when Reed says it is needed.
 - Info icons on UI patterns (section 8.2).
 
@@ -126,7 +126,7 @@ Blog/News first, then Teacher Resources, Tool Guide, Events, Get Involved, FAQ, 
 
 ### Out of scope for this repo
 
-- Surveys, volunteer databases or any system holding personal information, unless D5 decides otherwise for Valleyview.
+- Surveys, volunteer databases or any system holding personal information. Valleyview applications use an outside Google Form (D5, record 0008).
 - Donations and payments.
 - Accounts or member areas.
 
@@ -173,7 +173,7 @@ Sections, in order (teachers above Valleyview is a preference, not settled; D30)
 3. **What we do: the mission and the four pillars**, linking to About. No goals on Home. On Home the pillars are headed "What we focus on", and each shows one thing live now and one in the works. Wider screens: the pillars as a stack of index cards that stays in view and changes as you scroll past each one's items. Phones: the four cards, each opening in place. Without JavaScript, all four pillars show as a plain list.
 4. **BC map.** Its own section below the fold, not merged with the pillars. Shows the province with Victoria, Vancouver and Kamloops highlighted as where we start. Copy says we are a BC organization and BC is our mandate, so the starting regions do not read as our boundary (section 2). Built on the province outline from #23; weight budget per #16. The map is not permanently on screen.
 5. **Teacher Library.** The Digital Intent Teacher Library: tips, lessons and training materials that build teachers' own digital skills, free to use, change and share, and growing over time. Open to teachers anywhere, not only in BC. Its one call to action is a library card that links to the library on `/teachers` (#61). Booking a call belongs to the hero's teachers card; if that destination is a booking, it is an outbound link to a third-party scheduler, never a booking form on our site (rule 1), and the Privacy page names it.
-6. **Valleyview grant.** A full-width Digital band inviting Valleyview Grade 12s in: which year of the grant it is, what the grant is, that it is only for Valleyview Secondary in Kamloops, and when applications open. Links to `/valleyview`, and invites other schools that want the program to Contact (#66). A feature of the latest recipient joins the band once that story is published. No apply button until D5 is decided.
+6. **Valleyview grant.** A full-width Digital band inviting Valleyview Grade 12s in: which year of the grant it is, what the grant is, that it is only for Valleyview Secondary in Kamloops, and when applications open. Links to `/valleyview`, and invites other schools that want the program to Contact (#66). A feature of the latest recipient joins the band once that story is published. The band links to `/valleyview`, never to the application form (record 0008).
 7. **Partnerships.** An invitation to organizations, businesses and groups working to improve outcomes for students, teachers and parents. We have partners, not competitors: one node in a network, not a hierarchy. Own page or a section with a contact email (D27).
 8. **Commitment to Indigenous outreach.** Links to the outreach page (section 7.9).
 9. Footer.
@@ -201,7 +201,7 @@ An entry per person beside a map of BC, with data in `content/team.ts`, schema-v
 
 ### 7.4 Valleyview Social Innovation Grant (`/valleyview`) Phase 1, information only
 
-`/valleyview` is the home for the grant across years (record 0006). How applications are collected and handled is not the website's decision (D5). The likely outcome is an outbound link to a Canadian-hosted form or survey tool.
+`/valleyview` is the home for the grant across years (record 0006). Applications are collected with a Google Form in the organization's Google Workspace, reached by an outbound link (D5, record 0008). Only the grant team can see responses.
 
 This year keeps last year's format and is open to Grade 12 students at Valleyview only. The grant must read as advancing education: recipients agree to mentorship and to follow-up showing how the grant was used to learn, so do not describe it as "no strings attached".
 
@@ -212,14 +212,14 @@ The page, in order:
 3. This year's grant: what it is, who can apply, award amount, what recipients get (funding plus mentorship) and what they agree to in return. Use `[TK]` for any detail the board has not confirmed.
 4. The three application questions: what's the idea, why are you the right person, how will this help.
 5. Timeline from data, where dates are known.
-6. How and when to apply, as text. No apply button until D5 is decided.
+6. How and when to apply, with an apply link to the form once `current.apply.url` is set. Until then, the pending text holds its place.
 7. Short FAQ addressing last year's barriers: nerves about pitching, feeling unqualified.
 
 Short, memorable URL for posters and school announcements. Recipient features may ship after launch.
 
-Once D5 is decided:
+Once the form is live:
 
-- Apply button pointing to the application destination. Outside the window, the button is replaced by explanatory text and the next expected date.
+- Apply link pointing to the form. Outside the window, the link is replaced by explanatory text and the next expected date.
 
 Post-MVP:
 
@@ -468,7 +468,7 @@ Write these once the patterns they describe have settled in real code. `add-page
 - [x] Cloudflare Access removed from the production domain
 - [x] `noindex` removed
 - [ ] Privacy page approved; names the analytics tool if one is in use and every linked third-party service
-- [ ] Valleyview content approved; application link included only if D5 is decided
+- [ ] Valleyview content approved; application link included once the form is live (record 0008)
 - [ ] Indigenous outreach page and footer acknowledgement approved by the team member leading this work; Nations named for each starting region
 - [ ] Organization email tested from the Contact page
 
@@ -480,7 +480,7 @@ Write these once the patterns they describe have settled in real code. `add-page
 | D2  | Domain                                                  | Decided                | `digitalintent.ca`. Registered; not yet connected to the deploy (see the launch checklist)                                                                                                                                                                                |
 | D3  | GitHub home                                             | Decided                | Reed's personal account, transferable later                                                                                                                                                                                                                               |
 | D4  | Home calls to action                                    | Decided                | Two above the fold: one for teachers (destination D26), one for students and parents (`/valleyview`). Nov 11, 2026 (record 0004)                                                                                                                                          |
-| D5  | Where Valleyview applications are collected             | Open (board)           | Decided outside the website, in board discussions; R4 informs it. Likely an outbound link to a Canadian-hosted form tool. The information page can launch without it; student promotion and intake cannot                                                                 |
+| D5  | Where Valleyview applications are collected             | Decided                | Google Form in the organization's Google Workspace, linked from `/valleyview`; responses visible to the grant team only. Decided November 30, 2026 (record 0008)                                                                                                          |
 | D6  | Repo visibility                                         | Decided                | Public                                                                                                                                                                                                                                                                    |
 | D7  | Analytics                                               | Decided for MVP        | Anonymous page views only, no cookies, as a stretch goal for launch. Named events deferred; tool via R2                                                                                                                                                                   |
 | D8  | Content editing and CMS                                 | Decided for now        | Drafts submitted, published via pull request. CMS later via R3                                                                                                                                                                                                            |
@@ -495,7 +495,7 @@ Write these once the patterns they describe have settled in real code. `add-page
 | D17 | Licence                                                 | Decided                | MIT for code, CC BY 4.0 for written content                                                                                                                                                                                                                               |
 | D18 | Human review on every pull request                      | Decided                | Yes, including content-only changes                                                                                                                                                                                                                                       |
 | D19 | Past Valleyview recipients featured                     | Decided                | Yes, with consent: a teaser on `/valleyview` and a feature page per recipient. May ship after launch. Nov 22, 2026 (record 0006)                                                                                                                                          |
-| D20 | Valleyview page before the name exists                  | Decided                | No public interim launch. The site, name, brand and domain go public together. Valleyview launches as an information page; the application link follows D5. Revised Oct 21, 2026 (record 0002)                                                                            |
+| D20 | Valleyview page before the name exists                  | Decided                | No public interim launch. The site, name, brand and domain go public together. Valleyview launches as an information page; the application link follows D5 (record 0008). Revised Oct 21, 2026 (record 0002)                                                              |
 | D21 | Organization email                                      | Decided                | `helloworld@digitalintent.ca`, chosen Nov 24, 2026. The mailbox is created with the domain in Phase 2 and tested from the Contact page before launch                                                                                                                      |
 | D22 | Where research findings live                            | Decided for now        | Google Drive. Technical findings may move to `docs/research/`                                                                                                                                                                                                             |
 | D23 | Pre-launch visibility                                   | Decided                | Production and preview deploys behind Cloudflare Access until launch; only allowlisted team members can see them. Oct 21, 2026                                                                                                                                            |
@@ -517,7 +517,7 @@ Each produces a findings document in Google Drive (D22) using the `research-task
 | R1  | Which stack and host best meet T1 to T10?                                                                                                                                                                                                                                                           | Resolved by D1. The scaffold and first deploy act as the proof of concept; motion work comes with the brand |
 | R2  | Which tool counts anonymous page views (and later named events) with no cookies, at no cost? Include hosted options and a self-built counter on the host's free tier. Check rules 2 and 3: whether a vendor-hosted script counts as a third-party request, and what the tool does with IP addresses | Page views at launch (stretch goal, D7)                                                                     |
 | R3  | Which CMS lets non-technical writers draft and submit posts without GitHub accounts, works with Astro, and costs nothing?                                                                                                                                                                           | Phase 3                                                                                                     |
-| R4  | How should Valleyview applications be collected? Compare building our own (separate system, Canadian hosting) with Canadian form tools. Account for applicants who are minors, BC privacy law (PIPA), what schools expect, cost, and effort                                                         | Valleyview application link and intake (D5). Owned by the board discussion                                  |
+| R4  | How should Valleyview applications be collected? Compare building our own (separate system, Canadian hosting) with Canadian form tools. Account for applicants who are minors, BC privacy law (PIPA), what schools expect, cost, and effort                                                         | Valleyview application link and intake (D5). Answered by record 0008                                        |
 | R5  | Design inspiration: sites and identities that feel approachable, active and rooted in place, especially BC and Canadian examples, and how others use maps, geography and motion                                                                                                                     | Phase 2                                                                                                     |
 | R6  | Best practices for land acknowledgements and organizational responses to the TRC Calls to Action, especially Calls 62 to 65 on education. What makes them meaningful rather than performative, and who should be consulted                                                                          | Board decision D13                                                                                          |
 | R7  | What supporting French and Indigenous languages would take: technical needs, translation and community partnership, and examples of respectful practice                                                                                                                                             | Stretch                                                                                                     |
