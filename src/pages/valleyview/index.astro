@@ -689,8 +689,7 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
 
   /* Hover reads as a button, not a text link: a border rings the button
      with a small gap, drawn as a shadow so nothing shifts. Where motion is
-     welcome, the button also lifts and the arrow leans toward the form.
-     Pressed, it sinks back. The ring appears instantly; only transform moves. */
+     welcome, the arrow also leans toward the form. */
   .apply-link:hover {
     box-shadow:
       0 0 0 var(--space-1) var(--color-bg),
@@ -698,22 +697,12 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .apply-link,
     .apply-link .arrow {
       transition: transform var(--duration-fast) var(--ease-standard);
     }
 
-    .apply-link:hover {
-      transform: translateY(-3px);
-    }
-
     .apply-link:hover .arrow {
       transform: translateX(var(--space-1));
-    }
-
-    .apply-link:active {
-      transition-duration: var(--duration-press);
-      transform: translateY(0);
     }
   }
 
