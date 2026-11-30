@@ -59,7 +59,10 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
               href={current.apply.url}
               aria-describedby="hero-apply-note"
             >
-              {current.apply.linkLabel} <span aria-hidden="true">→</span>
+              {current.apply.linkLabel}{' '}
+              <span class="arrow" aria-hidden="true">
+                →
+              </span>
             </a>
             <p id="hero-apply-note" class="apply-note">
               {current.apply.linkNote}
@@ -252,7 +255,10 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
                 href={current.apply.url}
                 aria-describedby="apply-link-note"
               >
-                {current.apply.linkLabel} <span aria-hidden="true">→</span>
+                {current.apply.linkLabel}{' '}
+                <span class="arrow" aria-hidden="true">
+                  →
+                </span>
               </a>
               <p id="apply-link-note" class="apply-note">
                 {current.apply.linkNote}
@@ -681,8 +687,35 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
     text-decoration: none;
   }
 
+  /* Hover reads as a button, not a text link: the face shifts tone and, where
+     motion is welcome, the button lifts and the arrow leans toward the form.
+     Pressed, it sinks back. Colour changes instantly; only transform moves. */
   .apply-link:hover {
-    text-decoration: underline;
+    background: color-mix(
+      in srgb,
+      var(--color-accent) 85%,
+      var(--color-on-accent)
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .apply-link,
+    .apply-link .arrow {
+      transition: transform var(--duration-fast) var(--ease-standard);
+    }
+
+    .apply-link:hover {
+      transform: translateY(-3px);
+    }
+
+    .apply-link:hover .arrow {
+      transform: translateX(var(--space-1));
+    }
+
+    .apply-link:active {
+      transition-duration: var(--duration-press);
+      transform: translateY(0);
+    }
   }
 
   .apply-note {
