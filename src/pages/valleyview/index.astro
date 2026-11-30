@@ -687,15 +687,14 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
     text-decoration: none;
   }
 
-  /* Hover reads as a button, not a text link: the face shifts tone and, where
-     motion is welcome, the button lifts and the arrow leans toward the form.
-     Pressed, it sinks back. Colour changes instantly; only transform moves. */
+  /* Hover reads as a button, not a text link: a border rings the button
+     with a small gap, drawn as a shadow so nothing shifts. Where motion is
+     welcome, the button also lifts and the arrow leans toward the form.
+     Pressed, it sinks back. The ring appears instantly; only transform moves. */
   .apply-link:hover {
-    background: color-mix(
-      in srgb,
-      var(--color-accent) 85%,
-      var(--color-on-accent)
-    );
+    box-shadow:
+      0 0 0 var(--space-1) var(--color-bg),
+      0 0 0 calc(var(--space-1) + var(--border-width) * 2) var(--color-accent);
   }
 
   @media (prefers-reduced-motion: no-preference) {
