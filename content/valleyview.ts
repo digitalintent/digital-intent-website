@@ -9,6 +9,8 @@ export const valleyview = valleyviewSchema.parse({
     headline: 'Pick a hard problem. We’ll put $2,000 behind it.',
     // Short form for Home’s Valleyview window; not shown on this page.
     award: '$2,000 plus mentorship',
+    // Shown in the hero beside the apply link. Keep in step with the timeline.
+    deadline: 'Applications close March 5, 2027',
   },
 
   pillar: {
@@ -115,7 +117,7 @@ export const valleyview = valleyviewSchema.parse({
       heading: 'Apply by March 5, 2027',
       text: 'Applications are open from December 1, 2026 to March 5, 2027. We read them as they come in and get back to each applicant with feedback, so applying early means hearing from us sooner, with time to make your application stronger. A rough idea is enough to start.',
       pending: 'The link to the application will be here when it opens.',
-      linkLabel: 'Open the application form',
+      linkLabel: 'Apply for the Valleyview Social Innovation Grant',
       linkNote: 'Opens on Google Forms. You don’t need a Google account.',
       // The Google Form's share link (record 0008). Remove it to show
       // `pending` instead.

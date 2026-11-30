@@ -24,6 +24,8 @@ export const valleyviewSchema = z.strictObject({
     headline: text,
     /** The award in a few words, for Home's Valleyview window. */
     award: text,
+    /** When applications close, shown in the hero above the apply link. */
+    deadline: text,
   }),
 
   /** The bigger picture: why we fund students at all (pillar 4). */

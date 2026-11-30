@@ -50,6 +50,23 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
       <div class="intro">
         <Content />
       </div>
+      <div class="hero-apply">
+        <p class="deadline">{hero.deadline}</p>
+        {current.apply.url && (
+          <>
+            <a
+              class="apply-link"
+              href={current.apply.url}
+              aria-describedby="hero-apply-note"
+            >
+              {current.apply.linkLabel} <span aria-hidden="true">→</span>
+            </a>
+            <p id="hero-apply-note" class="apply-note">
+              {current.apply.linkNote}
+            </p>
+          </>
+        )}
+      </div>
     </header>
 
     <section
@@ -220,27 +237,31 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
         </div>
       </div>
 
+      {/* The deadline and how it works on the left; the form link fills the
+          right on wide screens. */}
       <div class="band apply" data-theme="digital">
-        <h3>{current.apply.heading}</h3>
-        <p>{current.apply.text}</p>
-        {current.apply.url ? (
-          <>
-            <p>
+        <div class="apply-text">
+          <h3>{current.apply.heading}</h3>
+          <p>{current.apply.text}</p>
+        </div>
+        <div class="apply-action">
+          {current.apply.url ? (
+            <>
               <a
                 class="apply-link"
                 href={current.apply.url}
                 aria-describedby="apply-link-note"
               >
-                {current.apply.linkLabel}
+                {current.apply.linkLabel} <span aria-hidden="true">→</span>
               </a>
-            </p>
-            <p id="apply-link-note" class="apply-note">
-              {current.apply.linkNote}
-            </p>
-          </>
-        ) : (
-          <p class="apply-slot">{current.apply.pending}</p>
-        )}
+              <p id="apply-link-note" class="apply-note">
+                {current.apply.linkNote}
+              </p>
+            </>
+          ) : (
+            <p class="apply-slot">{current.apply.pending}</p>
+          )}
+        </div>
       </div>
 
       {/* Questions on the left; who runs it and how to reach us on the right. */}
@@ -333,6 +354,17 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
 
   .intro {
     font-size: var(--text-lg);
+  }
+
+  /* The deadline and the form link, so nobody has to scroll to apply. */
+  .hero-apply {
+    margin-block-start: var(--space-6);
+  }
+
+  .deadline {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-mono);
+    font-weight: var(--font-weight-bold);
   }
 
   /* Full-width bands in the Digital world, without page overflow. */
@@ -588,7 +620,29 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
 
   /* Apply band */
   .apply {
+    display: grid;
+    gap: var(--space-6);
     margin-block-start: var(--section-gap);
+  }
+
+  .apply-text p {
+    margin-block-end: 0;
+  }
+
+  /* Wide screens: the form link takes the right half of the band. */
+  @media (width >= 48rem) {
+    .apply {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-7);
+      align-items: center;
+    }
+
+    .apply .apply-link {
+      display: flex;
+      min-block-size: 9rem;
+      padding: var(--space-6);
+      font-size: var(--text-2xl);
+    }
   }
 
   .current .apply h3 {
@@ -607,17 +661,23 @@ const dateFormat = new Intl.DateTimeFormat('en-CA', {
     color: var(--color-text-muted);
   }
 
-  /* Outbound link to the application form (record 0008). Accent on accent
-     text is the Digital world's highest-contrast pair. */
+  /* Outbound link to the application form (record 0008): the page's one
+     big call to action. Accent on accent text is the highest-contrast pair
+     in either world: navy on paper in the hero, lime on navy in the band. */
   .apply-link {
-    display: inline-block;
-    margin-block-start: var(--space-4);
-    padding: var(--space-3) var(--space-5);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6);
     border-radius: var(--radius-lg);
     background: var(--color-accent);
     color: var(--color-on-accent);
     font-family: var(--font-mono);
-    font-weight: 700;
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-tight);
+    text-align: center;
     text-decoration: none;
   }
 
