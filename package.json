@@ -24,14 +24,14 @@
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.13.0",
-    "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-astro": "^3.2.2",
     "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "globals": "^17.13.0",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.0",
-    "wrangler": "^4.156.0"
+    "wrangler": "^4.168.0"
   },
   "overrides": {
     "eslint-plugin-jsx-a11y-x": {
