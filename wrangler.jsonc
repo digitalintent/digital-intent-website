@@ -1,11 +1,30 @@
 {
-  // Static assets only: no `main` script and no server code (SPEC T2, record 0003).
+  // Static assets with a small error-logging Worker (record 0009). Matching
+  // files are served without running the Worker. It runs only when no file
+  // matches, passes the request to the assets unchanged and logs errors.
+  // No pages are rendered on the server (SPEC T2, record 0003).
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "website",
+  "main": "./worker/index.ts",
   "compatibility_date": "2026-10-30",
+  // Without this flag, a browser opening a missing page gets the 404 page
+  // straight from the assets and the Worker never sees it, so only bots'
+  // 404s would be logged. Record 0009.
+  "compatibility_flags": ["assets_navigation_has_no_effect"],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
+  },
+  // Workers Logs: keep only the Worker's own JSON error lines. Invocation
+  // logs are off because they record the full URL and request details such
+  // as headers, which the privacy rules keep out of logs (SPEC section 4).
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+    },
   },
   // Required by `wrangler preview` for per-PR previews. Empty: previews use the top-level settings.
   "previews": {},
