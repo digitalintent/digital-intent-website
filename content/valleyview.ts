@@ -118,7 +118,8 @@ export const valleyview = valleyviewSchema.parse({
       text: 'Applications are open from December 1, 2026 to March 5, 2027. We read them as they come in and get back to each applicant with feedback, so applying early means hearing from us sooner, with time to make your application stronger. A rough idea is enough to start.',
       pending: 'The link to the application will be here when it opens.',
       linkLabel: 'Apply for the Valleyview Social Innovation Grant',
-      linkNote: 'Opens on Google Forms. You don’t need a Google account.',
+      linkNote:
+        'Opens Google Forms in a new tab. You don’t need a Google account.',
       // The Google Form's share link (record 0008). Remove it to show
       // `pending` instead.
       url: 'https://forms.gle/ZmKN2Ff4pegM64T9A',
