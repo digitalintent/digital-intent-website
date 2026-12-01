@@ -33,7 +33,7 @@ How code reaches each environment:
 
 A ruleset on `production` blocks deletion and force pushes. Nobody pushes to `production` by hand.
 
-`wrangler.jsonc` serves `dist/` as static assets with no Worker script. It also has an empty `previews` block, which `wrangler preview` requires. Wrangler is a development dependency, so builds use the version in the lockfile.
+`wrangler.jsonc` serves `dist/` as static assets. It had no Worker script until record 0009 added a small one that logs error responses. It also has an empty `previews` block, which `wrangler preview` requires. Wrangler is a development dependency, so builds use the version in the lockfile.
 
 Preview URLs are public by default, so Access must be on before the repository is connected. Access can only be turned on for a Worker that already exists, so the order is:
 
