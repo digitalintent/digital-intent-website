@@ -6,7 +6,6 @@ import kamloopsBridge from '../src/assets/photos/overlanders-bridge-kamloops.jpg
 import skyBridge from '../src/assets/photos/skybridge-new-westminster.jpg';
 import { brand } from '../src/brand/brand.config';
 import { homeSchema } from '../src/schemas/home';
-import { valleyview } from './valleyview';
 
 export const home = homeSchema.parse({
   hero: {
@@ -219,8 +218,8 @@ export const home = homeSchema.parse({
       draft: false,
     },
 
-    // The Valleyview band (#66): Digital, for students. Information only (D5):
-    // it links to the grant page and never to an application.
+    // The Valleyview band (#66): Digital, for students. For now it links to
+    // the grant page rather than straight to the application form.
     valleyview: {
       year: 'year 2',
       yearNote: '2026/27',
@@ -241,7 +240,10 @@ export const home = homeSchema.parse({
           value:
             'To learn, to invest in your community and to make the world a better place.',
         },
-        { term: 'when', value: valleyview.current.apply.heading },
+        {
+          term: 'when',
+          value: 'Applications are open until March 5, 2027',
+        },
       ],
       cta: { label: 'read about the grant', href: '/valleyview/' },
       school: {

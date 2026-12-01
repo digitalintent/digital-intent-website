@@ -24,6 +24,8 @@ export const valleyviewSchema = z.strictObject({
     headline: text,
     /** The award in a few words, for Home's Valleyview window. */
     award: text,
+    /** When applications close, shown in the hero above the apply link. */
+    deadline: text,
   }),
 
   /** The bigger picture: why we fund students at all (pillar 4). */
@@ -57,15 +59,31 @@ export const valleyviewSchema = z.strictObject({
     /** What's the idea, why are you the right person, how will this help. */
     questions: z.array(text).length(3),
     tips: z.array(point).min(1),
-    /** How and when to apply. `pending` holds the link's place until it opens. */
-    apply: z.strictObject({ heading: text, text, pending: text }),
+    /**
+     * How and when to apply. `url` is the outbound link to the application
+     * form (record 0008); until it is set, `pending` holds its place.
+     * `linkNote` sits under the link and says where it goes.
+     */
+    apply: z.strictObject({
+      heading: text,
+      text,
+      pending: text,
+      linkLabel: text,
+      linkNote: text,
+      url: z.string().url().startsWith('https://').optional(),
+    }),
     faq: z.array(z.strictObject({ question: text, answer: text })).min(1),
     /** Who started the grant. `{organization}` becomes the organization's name. */
     founders: z.strictObject({
       text,
       link: z.strictObject({ label: text, href: z.string().startsWith('/') }),
     }),
-    privacy: text,
+    /** What applicants need to know about their data, one paragraph each. */
+    privacy: z.array(text).min(1),
+    privacyLink: z.strictObject({
+      label: text,
+      href: z.string().startsWith('/'),
+    }),
   }),
 });
 

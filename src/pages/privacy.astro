@@ -346,9 +346,10 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     margin: 0;
   }
 
+  /* One card per row: side by side, the cards got too narrow to read. */
   .linked {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
     margin: var(--space-5) 0 0;
     padding: 0;

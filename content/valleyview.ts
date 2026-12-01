@@ -9,6 +9,8 @@ export const valleyview = valleyviewSchema.parse({
     headline: 'Pick a hard problem. We’ll put $2,000 behind it.',
     // Short form for Home’s Valleyview window; not shown on this page.
     award: '$2,000 plus mentorship',
+    // Shown in the hero beside the apply link. Keep in step with the timeline.
+    deadline: 'Applications close March 5, 2027',
   },
 
   pillar: {
@@ -56,7 +58,7 @@ export const valleyview = valleyviewSchema.parse({
     steps: [
       {
         title: 'Apply online',
-        text: 'Fill out the online application and attach anything that helps us see your idea: sketches, screenshots, writing, a prototype, a letter from someone who knows you. No transcript needed.',
+        text: 'Fill out the online application and share links to anything that helps us see your idea: sketches, screenshots, writing, a prototype, a letter from someone who knows you. No transcript needed.',
       },
       {
         title: 'Hear back',
@@ -78,7 +80,7 @@ export const valleyview = valleyviewSchema.parse({
     ],
     timeline: [
       { when: 'December 1, 2026', what: 'Applications open' },
-      { when: 'Early March', what: 'Applications close' },
+      { when: 'March 5, 2027', what: 'Applications close', date: '2027-03-05' },
       { when: 'Late March', what: 'Shortlist notified' },
       { when: 'Last week of April', what: 'Conversations at Valleyview' },
       { when: 'May', what: 'Recipient notified' },
@@ -112,9 +114,15 @@ export const valleyview = valleyviewSchema.parse({
       },
     ],
     apply: {
-      heading: 'Applications open December 1',
-      text: 'Applications are open from December 1, 2026 to early March. We read them as they come in and get back to each applicant with feedback, so applying early means hearing from us sooner, with time to make your application stronger. A rough idea is enough to start.',
+      heading: 'Apply by March 5, 2027',
+      text: 'Applications are open from December 1, 2026 to March 5, 2027. We read them as they come in and get back to each applicant with feedback, so applying early means hearing from us sooner, with time to make your application stronger. A rough idea is enough to start.',
       pending: 'The link to the application will be here when it opens.',
+      linkLabel: 'Apply for the Valleyview Social Innovation Grant',
+      linkNote:
+        'Opens Google Forms in a new tab. You don’t need a Google account.',
+      // The Google Form's share link (record 0008). Remove it to show
+      // `pending` instead.
+      url: 'https://forms.gle/ZmKN2Ff4pegM64T9A',
     },
     faq: [
       {
@@ -155,13 +163,45 @@ export const valleyview = valleyviewSchema.parse({
         question: 'Does the project have to be finished in a year?',
         answer: 'No. It can be the first steps of something much bigger.',
       },
+      {
+        question:
+          'I’m moving away for school after I graduate. Can I still apply?',
+        answer:
+          'Yes. Where you’ll be does factor into our decision, so tell us how you’d keep working on your project and stay in touch with your mentors from wherever you’re going.',
+      },
+      {
+        question: 'Can I apply more than once?',
+        answer:
+          'Yes. If you apply early, we’ll send you feedback, and you can send an updated application any time before the deadline.',
+      },
+      {
+        question: 'I’m in Grade 11. Can I apply?',
+        answer:
+          'You can’t receive the grant this year: it’s for Grade 12 students graduating in June 2027. But you can still apply, and the grant team will give you feedback on your idea.',
+      },
+      {
+        question: 'How do I share sketches, a prototype or a letter?',
+        answer:
+          'Put a link to it in the application, like a shared Google Drive file or a video link. If you can’t make a link, email it to us at the Valleyview address below.',
+      },
     ],
     // Founders confirmed by Reed, November 26, 2026.
     founders: {
       text: 'The Valleyview Social Innovation Grant was founded in 2025 by Reed McIlwain and Keaton Allan. It is now a program of the {organization}.',
       link: { label: 'Read more about them on our team page', href: '/team/' },
     },
-    privacy:
-      'We only ask for what we need to understand you and your idea. Applications are read only by the grant team.',
+    // Everything that matters for applicants is here; the Privacy page has the
+    // full picture. Keep the two in step. Draft by Claude, November 30, 2026:
+    // needs Reed's approval before merge (SPEC 12.5).
+    privacy: [
+      'We only ask for what we need to understand you and your idea. Only the grant team, the team and board members who run the grant, can read applications.',
+      'The application is a Google Form in our Google Workspace account. Google decides where to store it, most likely in the United States or Europe.',
+      'We delete applications at the end of the school year. Before we do, we’ll contact you: you can ask for a copy, or ask us to keep your application if you want to keep working with us, as the recipient or for mentorship.',
+      'You can ask us to see, correct or delete your application at any time. Just email us.',
+    ],
+    privacyLink: {
+      label: 'Read our privacy page for the full picture',
+      href: '/privacy/',
+    },
   },
 });

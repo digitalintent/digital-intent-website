@@ -178,7 +178,8 @@ const whatWeDo = z.strictObject({
 
 /**
  * The Valleyview band (#66): a navy band inviting Valleyview Grade 12s in.
- * Information only (D5): its links go to the grant page and to Contact.
+ * Its links go to the grant page and to Contact. For now the application
+ * form is linked from the grant page only (record 0008).
  */
 const valleyviewSection = z.strictObject({
   /** Lowercase mono mark, shown as selected text: which year of the grant. */

@@ -14,7 +14,7 @@ Public website for Digital Intent Learning Society ("Digital Intent"), a BC tech
 
 ## MVP mode
 
-We are building toward a first launch (SPEC section 5, decision record 0002). The spec is a living guide: when it gets in the way of the work, say so and propose a change. The rules below hold in full. Heavy automation, skills and analytics events come after launch, so do not build anything the spec marks as post-MVP unless asked. The Valleyview page is information only until the board decides how applications are collected (D5); do not add an apply button or application handling before then.
+We are building toward a first launch (SPEC section 5, decision record 0002). The spec is a living guide: when it gets in the way of the work, say so and propose a change. The rules below hold in full. Heavy automation, skills and analytics events come after launch, so do not build anything the spec marks as post-MVP unless asked. Valleyview applications are collected with an outside Google Form (D5, decision record 0008). For now the site links to it from `/valleyview`; never build application handling into the site.
 
 ## Rules you must not break
 
