@@ -58,7 +58,10 @@ const socialImage = new URL(share.src, Astro.site).href;
     {preloadFonts.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
+    <link rel="icon" href={brand.icons.ico} sizes="32x32" />
     <link rel="icon" href={brand.favicon} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={brand.icons.appleTouch} />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={brand.name} />
