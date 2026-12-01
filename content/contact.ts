@@ -32,6 +32,7 @@ export const contact = contactSchema.parse({
         label: 'The Valleyview Grant',
         description: 'Questions about the grant for Grade 12 students.',
         subject: 'Valleyview Grant question',
+        address: 'valleyviewEmail',
       },
       {
         label: 'Media',

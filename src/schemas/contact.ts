@@ -11,6 +11,8 @@ const topicSchema = z.strictObject({
   description: z.string().min(1),
   /** Subject line the email opens with. Plain text; it is URL-encoded. */
   subject: z.string().min(1).max(80),
+  /** Which brand address the email goes to. Defaults to the main address. */
+  address: z.enum(['email', 'valleyviewEmail']).optional(),
 });
 
 export const contactSchema = z.strictObject({

@@ -241,7 +241,7 @@ Not part of the MVP (record 0004). It ships when Reed says it is needed, after c
 ### 7.6 Contact (`/contact`) Phase 1
 
 - Organization email from brand config as a `mailto:` link: `helloworld@digitalintent.ca` (D21). No form. The mailbox is set up with the domain (Phase 2).
-- Each topic below is also a `mailto:` link with its subject line filled in, so messages arrive sorted. Nothing the visitor writes passes through the site (rule 1).
+- Each topic below is also a `mailto:` link with its subject line filled in, so messages arrive sorted. The Valleyview topic goes to `valleyview@digitalintent.ca`, the same address as the Valleyview page. Nothing the visitor writes passes through the site (rule 1).
 - What to contact us about: Pro-D and workshops, school visits, partnerships, Valleyview, media.
 - Post-MVP: clicking the email link counts as an anonymous event (section 10, D7).
 
