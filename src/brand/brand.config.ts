@@ -46,6 +46,19 @@ export interface Brand {
     alt: string;
   };
   favicon: string;
+  /**
+   * Raster icons drawn from the favicon by `tools/icons/render.mjs`. Browsers
+   * request `/favicon.ico` and `/apple-touch-icon.png` at those exact paths,
+   * so those two stay at the root of `public/`.
+   */
+  icons: {
+    /** 16, 32 and 48 px, for browsers that can't use the SVG favicon. */
+    ico: string;
+    /** 180 px, for iPhone and iPad home screens. */
+    appleTouch: string;
+    /** Android home screen icons, listed in the web app manifest. */
+    manifest: readonly { src: string; size: number }[];
+  };
   /** The sharing image for every page that doesn't name its own. */
   socialImage: SocialImage;
   /** Sharing images for particular pages, picked with BaseLayout's `socialImage` prop. */
@@ -75,6 +88,14 @@ export const brand = {
     alt: name,
   },
   favicon: '/brand/favicon.svg',
+  icons: {
+    ico: '/favicon.ico',
+    appleTouch: '/apple-touch-icon.png',
+    manifest: [
+      { src: '/brand/icon-192.png', size: 192 },
+      { src: '/brand/icon-512.png', size: 512 },
+    ],
+  },
   socialImage: {
     src: '/brand/og-default.png',
     alt: 'Every student learns how the natural world works. What about the digital one? Digital Intent, digitalintent.ca.',
