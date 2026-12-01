@@ -25,6 +25,8 @@ export interface Brand {
   /** Bare domain, no protocol. */
   domain: string;
   email: string;
+  /** Address for questions about the Valleyview grant, shown on its page. */
+  valleyviewEmail: string;
   /** Address of the privacy officer (a role, not a person), named on the Privacy page as BC's PIPA asks. */
   privacyEmail: string;
   social: readonly SocialLink[];
@@ -59,6 +61,7 @@ export const brand = {
   tagline: '[TK: tagline, from the brand work]',
   domain: 'digitalintent.ca',
   email: 'helloworld@digitalintent.ca',
+  valleyviewEmail: 'valleyview@digitalintent.ca',
   // An alias for the privacy officer. Create it before launch.
   privacyEmail: 'privacy@digitalintent.ca',
   social: [],

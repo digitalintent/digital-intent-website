@@ -147,6 +147,11 @@ const views: MapView[] = members.map((m) => {
               </div>
             </div>
             <p>{member.focus}</p>
+            {member.email && (
+              <p class="email">
+                <a href={`mailto:${member.email}`}>{member.email}</a>
+              </p>
+            )}
             {(member.work || member.education || member.bio || member.link) && (
               <details>
                 <summary>More about {member.name.split(' ')[0]}</summary>
@@ -638,6 +643,10 @@ const views: MapView[] = members.map((m) => {
   .org-what {
     color: var(--color-text-muted);
     font-size: var(--text-sm);
+  }
+
+  .email {
+    margin-block-start: var(--space-2);
   }
 
   details {

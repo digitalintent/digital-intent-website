@@ -1,7 +1,7 @@
 ---
 // Contact (SPEC 7.6). No form (rule 1): the organization email in a shared
 // panel, then the topics we hear about, each a mailto: link with its subject
-// filled in. If the address in brand config is ever a [TK] note, it shows as
+// filled in, sent to the topic's own address when it has one. If the address in brand config is ever a [TK] note, it shows as
 // text and the topics are plain text, so there are no broken links. Copy is in content/.
 import { render } from 'astro:content';
 import { contact } from '../../content/contact';
@@ -14,9 +14,10 @@ import { isPlaceholder } from '../lib/placeholder';
 const page = await getPage('contact');
 const { Content } = await render(page);
 
-const pending = isPlaceholder(brand.email);
-const mailto = (subject?: string) =>
-  `mailto:${brand.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+type Address = 'email' | 'valleyviewEmail';
+const pending = (address: Address = 'email') => isPlaceholder(brand[address]);
+const mailto = (subject: string, address: Address = 'email') =>
+  `mailto:${brand[address]}?subject=${encodeURIComponent(subject)}`;
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description}>
@@ -37,10 +38,10 @@ const mailto = (subject?: string) =>
         {contact.topics.items.map((topic) => (
           <li>
             <h3>
-              {pending ? (
+              {pending(topic.address) ? (
                 topic.label
               ) : (
-                <a href={mailto(topic.subject)}>
+                <a href={mailto(topic.subject, topic.address)}>
                   {topic.label}
                   <span class="visually-hidden">: email us</span>
                 </a>
