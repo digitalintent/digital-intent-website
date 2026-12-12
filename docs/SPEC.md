@@ -161,7 +161,7 @@ Rules:
 
 ## 7. Site map and page requirements
 
-All pages share: header with primary navigation, footer (contact, regions, a short land acknowledgement that links to the Indigenous outreach page, privacy link), skip link, page title and meta description. Navigation goes to separate pages; no anchor-scroll menus. The full land acknowledgement lives on the outreach page only (D13, record 0007).
+All pages share: header with primary navigation, footer (contact, links to our social media pages, regions, a short land acknowledgement that links to the Indigenous outreach page, privacy link), skip link, page title and meta description. Navigation goes to separate pages; no anchor-scroll menus. The full land acknowledgement lives on the outreach page only (D13, record 0007).
 
 ### 7.1 Home (`/`) Phase 1
 

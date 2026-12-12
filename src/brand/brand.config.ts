@@ -2,8 +2,12 @@
 // brand assets from here, never from literals (SPEC section 6, rule 7).
 // Every value is listed in README.md in this folder.
 
+export type SocialPlatform = 'facebook' | 'instagram' | 'linkedin';
+
 export interface SocialLink {
-  /** Visible link text, e.g. the platform name. */
+  /** Picks the platform's logo (SocialLinks.astro). */
+  platform: SocialPlatform;
+  /** The platform's name, read out as "Digital Intent on <label>". */
   label: string;
   href: string;
 }
@@ -40,6 +44,8 @@ export interface Brand {
     onDark: string;
     /** Square icon. */
     mark: string;
+    /** BC lockup on its own navy square (the footer). Square, so it has no width or height here. */
+    bcLockupOnDark: string;
     /** Logo files have their natural size here, for width and height attributes. */
     width: number;
     height: number;
@@ -66,12 +72,29 @@ export const brand = {
   valleyviewEmail: 'valleyview@digitalintent.ca',
   // An alias for the privacy officer. Create it before launch.
   privacyEmail: 'privacy@digitalintent.ca',
-  social: [],
+  social: [
+    {
+      platform: 'facebook',
+      label: 'Facebook',
+      href: 'https://www.facebook.com/people/Digital-Intent-Learning-Society/61597357565578/',
+    },
+    {
+      platform: 'instagram',
+      label: 'Instagram',
+      href: 'https://www.instagram.com/digitalintent.ca/',
+    },
+    {
+      platform: 'linkedin',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/digital-intent-learning-society/',
+    },
+  ],
   regions: ['Kamloops', 'Victoria', 'Vancouver'],
   logo: {
     full: '/brand/logo.svg',
     onDark: '/brand/logo-on-dark.svg',
     mark: '/brand/logo-mark.svg',
+    bcLockupOnDark: '/brand/downloads/bc-lockup-square-digital.svg',
     width: 610,
     height: 155,
     alt: name,

@@ -11,6 +11,7 @@ import { site } from '../../content/site';
 import { brand } from '../brand/brand.config';
 import BcOutline from './BcOutline.astro';
 import EmailLink from './EmailLink.astro';
+import SocialLinks from './SocialLinks.astro';
 
 const trim = (path: string) => path.replace(/\/+$/, '') || '/';
 const currentPath = trim(Astro.url.pathname);
@@ -58,19 +59,24 @@ const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
       </div>
 
       <div class="org">
-        <img
-          class="logo"
-          src={brand.logo.onDark}
-          alt={brand.name}
-          width={brand.logo.width}
-          height={brand.logo.height}
-        />
-        <p class="muted">
-          {site.regionsIntro} {regions}.
-        </p>
-        <p>
-          <EmailLink />
-        </p>
+        <div class="identity">
+          <img
+            class="logo"
+            src={brand.logo.bcLockupOnDark}
+            alt={brand.logo.alt}
+            width="1080"
+            height="1080"
+          />
+          <div class="contact">
+            <p class="muted">
+              {site.regionsIntro} {regions}.
+            </p>
+            <p>
+              <EmailLink />
+            </p>
+            <SocialLinks />
+          </div>
+        </div>
         <nav class="footer-nav" aria-label="Footer">
           <ul>
             {site.footerNav.map((item) => (
@@ -205,11 +211,30 @@ const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
     font-size: var(--text-code);
   }
 
+  /* The lockup beside the contact details; they stack on narrow screens. */
+  .identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
+  }
+
+  /* The lockup's file is a navy square, the footer's own navy, with about one
+     "d" height of clear space beside the artwork and more above and below.
+     Trim only the extra above and below, so the clear space stays whole. */
   .logo {
-    --logo-height: 2.125rem;
-    block-size: var(--logo-height);
-    inline-size: auto;
-    margin-inline-start: calc(-0.3 * var(--logo-height));
+    --logo-size: 11rem;
+    flex: none;
+    inline-size: var(--logo-size);
+    block-size: var(--logo-size);
+    margin-block: calc(-0.09 * var(--logo-size));
+  }
+
+  .contact {
+    display: flex;
+    flex: 1 1 12rem;
+    flex-direction: column;
+    gap: var(--space-3);
   }
 
   .muted {
@@ -319,6 +344,10 @@ const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
   }
 
   @media (width < 30rem) {
+    .logo {
+      --logo-size: 8.5rem;
+    }
+
     .next-path a {
       grid-template-columns: 1fr;
       gap: var(--space-1);
