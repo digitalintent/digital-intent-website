@@ -15,7 +15,7 @@ import EmailLink from './EmailLink.astro';
 const trim = (path: string) => path.replace(/\/+$/, '') || '/';
 const currentPath = trim(Astro.url.pathname);
 // At most two, leaving out the page the reader is on.
-const stops = site.nextStops
+const stops = site.nextPath
   .filter((stop) => trim(stop.href) !== currentPath)
   .slice(0, 2);
 const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
@@ -28,8 +28,8 @@ const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
     <div class="main">
       <div class="journey">
         {stops.length > 0 && (
-          <section class="next-stops" aria-labelledby="next-stops-heading">
-            <h2 id="next-stops-heading">Next path</h2>
+          <section class="next-path" aria-labelledby="next-path-heading">
+            <h2 id="next-path-heading">Next path</h2>
             <ul>
               {stops.map((stop) => (
                 <li>
@@ -127,13 +127,13 @@ const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
     font-weight: var(--font-weight-regular);
   }
 
-  .next-stops ul {
+  .next-path ul {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .next-stops a {
+  .next-path a {
     display: grid;
     grid-template-columns: 7rem 1fr;
     gap: var(--space-4);
@@ -143,7 +143,7 @@ const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
     text-decoration: none;
   }
 
-  .next-stops a:hover .stop-name {
+  .next-path a:hover .stop-name {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -319,7 +319,7 @@ const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
   }
 
   @media (width < 30rem) {
-    .next-stops a {
+    .next-path a {
       grid-template-columns: 1fr;
       gap: var(--space-1);
     }

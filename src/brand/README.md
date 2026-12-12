@@ -2,40 +2,41 @@
 
 Everything that makes the site look and sound like the organization lives here and in `public/brand/`. Brand values stay in these two folders; brand expression such as signature visuals and layout can reach the shared layouts and named components (SPEC section 6). Components read from this layer and never hard-code a name, colour, font, duration, logo or contact detail.
 
-Colours, type, spacing, radius and the cursor come from the **Digital Intent design system** (v1.3, November 21, 2026). The logo files are the design system's outlined SVGs. The social image (`og-default.png`) is drawn from the brand tokens in `tools/og/` and rendered with `node tools/og/render.mjs`; re-render it whenever the tokens or logo change.
+Colours, type, spacing, radius, motion and the cursor come from the **Digital Intent design system** (v2.1, December 12, 2026). The logo files are the design system's outlined SVGs, and its public download set lives in `public/brand/downloads/` (below). The social image (`og-default.png`) is drawn from the brand tokens in `tools/og/` and rendered with `node tools/og/render.mjs`; re-render it whenever the tokens or logo change.
 
 Changes here need approval from a person (AGENTS.md).
 
 ## Files
 
-| File                     | What it holds                                                                                         |
-| ------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `brand.config.ts`        | Name, contact details, regions, paths to logo and images                                              |
-| `tokens.css`             | Colours (Analog and Digital), type, spacing, layout, shape, motion                                    |
-| `fonts.css`              | `@font-face` rules for self-hosted fonts                                                              |
-| `fonts/`                 | Font files and their licences                                                                         |
-| `brand.css`              | Imports `fonts.css` and `tokens.css`; layouts import this file                                        |
-| `public/brand/`          | `logo.svg`, `logo-on-dark.svg`, `logo-mark.svg`, `favicon.svg`, `og-default.png`, `og-valleyview.png` |
-| `/fixtures/orthography/` | Page that renders the SPEC section 6 sample strings in every weight (`npm run dev` only)              |
+| File                      | What it holds                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `brand.config.ts`         | Name, contact details, regions, paths to logo and images                                              |
+| `tokens.css`              | Colours (Analog and Digital), type, spacing, layout, shape, motion                                    |
+| `fonts.css`               | `@font-face` rules for self-hosted fonts                                                              |
+| `fonts/`                  | Font files and their licences                                                                         |
+| `brand.css`               | Imports `fonts.css` and `tokens.css`; layouts import this file                                        |
+| `public/brand/`           | `logo.svg`, `logo-on-dark.svg`, `logo-mark.svg`, `favicon.svg`, `og-default.png`, `og-valleyview.png` |
+| `public/brand/downloads/` | The public logo downloads, SVG and PNG (below)                                                        |
+| `/fixtures/orthography/`  | Page that renders the SPEC section 6 sample strings in every weight (`npm run dev` only)              |
 
 ## Config values (`brand.config.ts`)
 
-| Key                | Current value                                                        | Notes                                                                                                                                                             |
-| ------------------ | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `placeholder`      | `false`                                                              | While `true`, pages show a "Placeholder brand" label                                                                                                              |
-| `name`             | `Digital Intent Learning Society`                                    | Full legal name (D31)                                                                                                                                             |
-| `shortName`        | `Digital Intent`                                                     | Usual short form; for tight spaces (D31)                                                                                                                          |
-| `tagline`          | `[TK]`                                                               | One line, plain language                                                                                                                                          |
-| `domain`           | `digitalintent.ca`                                                   | Bare `.ca` domain, no `https://`. Also sets `site` in `astro.config.mjs` (D2)                                                                                     |
-| `email`            | `helloworld@digitalintent.ca`                                        | Organization email (D21); the mailbox is set up with the domain                                                                                                   |
-| `valleyviewEmail`  | `valleyview@digitalintent.ca`                                        | Questions about the Valleyview grant, shown on its page                                                                                                           |
-| `privacyEmail`     | `privacy@digitalintent.ca`                                           | Privacy officer's address, a role alias, named on the Privacy page (BC PIPA). Create the alias before launch                                                      |
-| `social`           | none                                                                 | List of `{ label, href }`                                                                                                                                         |
-| `regions`          | Kamloops, Victoria, Vancouver                                        | Starting regions (SPEC section 2)                                                                                                                                 |
-| `logo`             | `/brand/logo.svg`, `/brand/logo-on-dark.svg`, `/brand/logo-mark.svg` | Wordmark for paper, wordmark for navy (header and footer), square icon; natural size 610 × 155; alt text. Never recolour a logo file: pick the one for the ground |
-| `favicon`          | `/brand/favicon.svg`                                                 | SVG favicon                                                                                                                                                       |
-| `socialImage`      | `/brand/og-default.png`                                              | 1200 × 630, with alt text. The sharing image for every page that doesn't pick its own                                                                             |
-| `pageSocialImages` | `valleyview`: `/brand/og-valleyview.png`                             | Per-page sharing images, picked with BaseLayout's `socialImage` prop. Used on the Valleyview page and recipient stories                                           |
+| Key                | Current value                                                                   | Notes                                                                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `placeholder`      | `false`                                                                         | While `true`, pages show a "Placeholder brand" label                                                                                                              |
+| `name`             | `Digital Intent Learning Society`                                               | Full legal name (D31)                                                                                                                                             |
+| `shortName`        | `Digital Intent`                                                                | Usual short form; for tight spaces (D31)                                                                                                                          |
+| `tagline`          | `Every student learns how the natural world works. What about the digital one?` | Set in design system v2.0. Fixed words, free layout: never shorten or reword it                                                                                   |
+| `domain`           | `digitalintent.ca`                                                              | Bare `.ca` domain, no `https://`. Also sets `site` in `astro.config.mjs` (D2)                                                                                     |
+| `email`            | `helloworld@digitalintent.ca`                                                   | Organization email (D21); the mailbox is set up with the domain                                                                                                   |
+| `valleyviewEmail`  | `valleyview@digitalintent.ca`                                                   | Questions about the Valleyview grant, shown on its page                                                                                                           |
+| `privacyEmail`     | `privacy@digitalintent.ca`                                                      | Privacy officer's address, a role alias, named on the Privacy page (BC PIPA). Create the alias before launch                                                      |
+| `social`           | none                                                                            | List of `{ label, href }`                                                                                                                                         |
+| `regions`          | Kamloops, Victoria, Vancouver                                                   | Starting regions (SPEC section 2)                                                                                                                                 |
+| `logo`             | `/brand/logo.svg`, `/brand/logo-on-dark.svg`, `/brand/logo-mark.svg`            | Wordmark for paper, wordmark for navy (header and footer), square icon; natural size 610 × 155; alt text. Never recolour a logo file: pick the one for the ground |
+| `favicon`          | `/brand/favicon.svg`                                                            | SVG favicon                                                                                                                                                       |
+| `socialImage`      | `/brand/og-default.png`                                                         | 1200 × 630, with alt text. The sharing image for every page that doesn't pick its own                                                                             |
+| `pageSocialImages` | `valleyview`: `/brand/og-valleyview.png`                                        | Per-page sharing images, picked with BaseLayout's `socialImage` prop. Used on the Valleyview page and recipient stories                                           |
 
 ## Tokens (`tokens.css`)
 
@@ -78,22 +79,34 @@ Emphasis, the same in both worlds:
 | `--color-on-highlight` | Navy text on the highlight                                       |
 | `--color-marker`       | Pen-red marker strokes: circles, underlines, arrows. Analog only |
 
-Keycaps (Digital only): the key face is `--color-surface` and a pressed key sinks to `--color-bg`. `--color-key-lip` is the deep bottom edge, `--color-key-edge` and `--color-key-edge-top` the light edges.
+Supporting colours for objects, the same in both worlds. Never a fifth brand colour.
 
-Rules from the design system: navy and beige carry everything; lime and red cover a small part of any piece. Lime is never text or a line on paper. Red never appears on navy. One kind of emphasis per section.
+| Token                  | Value        | Use                                                                       |
+| ---------------------- | ------------ | ------------------------------------------------------------------------- |
+| `--color-card`         | `#FBF8F1`    | Paper objects on the paper ground: index card, library card, lesson sheet |
+| `--color-card-rule`    | navy at 15%  | Ruled lines on cards                                                      |
+| `--color-key-lip`      | `#051A2E`    | The dark lip under a keycap                                               |
+| `--color-key-edge`     | beige at 16% | Keycap side edges                                                         |
+| `--color-key-edge-top` | beige at 32% | Keycap top edge                                                           |
+
+Keycaps are Digital only: the key face is `--color-surface` and a pressed key sinks to `--color-bg`.
+
+Rules from the design system: navy and beige carry everything; lime and red cover a small part of any piece. Lime is never text or a line on paper. Red never appears on navy. Emphasis is one kind per moment (a section of a page): the highlighter or a marker mark in Analog, never both, and at most two marks; in Digital, selected text is the only emphasis.
 
 ### Type
 
-| Token                                                | Use                                |
-| ---------------------------------------------------- | ---------------------------------- |
-| `--font-sans`, `--font-mono`                         | Source Sans 3, Source Code Pro     |
-| `--font-body`, `--font-heading`                      | Both point at `--font-sans`        |
-| `--font-weight-regular`, `--font-weight-bold`        | The only weights in use (400, 700) |
-| `--text-sm`, `--text-base`, `--text-lg`, `--text-xl` | 15, 18, 21 and 24px                |
-| `--text-code`                                        | 16px, code and typed text          |
-| `--text-2xl`, `--text-3xl`                           | Headings; scale up to 32 and 44px  |
-| `--leading-tight`, `--leading-normal`                | Line height for headings and body  |
-| `--tracking-tight`                                   | Letter spacing for the page title  |
+| Token                                                | Use                                                |
+| ---------------------------------------------------- | -------------------------------------------------- |
+| `--font-sans`, `--font-mono`                         | Source Sans 3, Source Code Pro                     |
+| `--font-body`, `--font-heading`                      | Both point at `--font-sans`                        |
+| `--font-weight-regular`, `--font-weight-bold`        | The only weights in use (400, 700)                 |
+| `--text-sm`, `--text-base`, `--text-lg`, `--text-xl` | 15, 18, 21 and 24px                                |
+| `--text-code`                                        | 16px, code and typed text                          |
+| `--text-2xl`, `--text-3xl`                           | Headings; scale up to 32 and 44px                  |
+| `--text-display`                                     | Display style: Home's largest headings, 40 to 72px |
+| `--leading-tight`, `--leading-normal`                | Line height for headings and body                  |
+| `--tracking-tight`                                   | Letter spacing for the page title                  |
+| `--tracking-display`                                 | Letter spacing for the display style, -0.022em     |
 
 Any font must render the orthography fixture correctly (SPEC section 6). If you add a weight, add a `--font-weight-*` token and add it to the fixture page.
 
@@ -119,8 +132,24 @@ Animate `transform` and `opacity` only. Under `prefers-reduced-motion: reduce`, 
 | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `--duration-press`                                                           | 80ms, a keycap press                                                    |
 | `--duration-fast`, `--duration-base`, `--duration-slow`, `--duration-slower` | 120ms, 200ms, 400ms, 900ms (large, calm movements such as the team map) |
+| `--duration-blink`                                                           | 1060ms, one cursor blink; it blinks a few times, then holds still       |
 | `--ease-standard`, `--ease-enter`, `--ease-exit`                             | Easing curves                                                           |
 | `--motion-distance-sm`, `--motion-distance-md`                               | How far things move                                                     |
+
+## Downloads (`public/brand/downloads/`)
+
+The public logo set from the design system, served at `https://digitalintent.ca/brand/downloads/<file>` and listed on the `/brand` page. Email signatures hotlink the PNGs, so **these file names must never change**. To update a logo, replace the file under the same name. To retire one, keep serving it. New files get new names.
+
+| Files                                                                   | Use                                                            |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `wordmark-analog.svg`, `-600.png`, `-1200.png`                          | Primary logo on paper or light grounds                         |
+| `wordmark-digital.svg`, `-600.png`, `-1200.png`                         | Primary logo on navy or dark grounds                           |
+| `wordmark-stacked-analog.svg`, `-digital.svg`, and their `-600.png`     | Square spaces                                                  |
+| `icon-analog.svg`, `icon-digital.svg`, and their `-192.png`, `-512.png` | Avatars, favicon, app tiles. `icon-digital` is the social logo |
+| `bc-lockup-square-analog.svg`, `-digital.svg`, and their `-1080.png`    | BC lockup on a solid square, safe for circular crops           |
+| `wordmark-mono-black.svg`, `-white.svg`, `-600.png`, `-1200.png`        | One-colour print, stamps, signage                              |
+
+The number in a PNG's name is its width in pixels. The 600px wordmarks are for email signatures (shown at 300px). Wordmark PNGs have transparent grounds; icons and squares have solid grounds. Never recolour a file: pick the one for the ground. Every other logo file (full-name lockups, BC lockup rectangles, other mono versions) stays in the team Drive.
 
 ## Fonts
 
