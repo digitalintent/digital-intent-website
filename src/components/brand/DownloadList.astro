@@ -58,8 +58,10 @@ const rows = files.map((file) => ({ ...file, ...describeDownload(file.name) }));
     border-block-start: var(--border-width) dashed var(--color-border);
   }
 
+  /* The text wraps before the button does. */
   .about {
     display: grid;
+    flex: 1 1 12rem;
     min-inline-size: 0;
   }
 
@@ -82,6 +84,7 @@ const rows = files.map((file) => ({ ...file, ...describeDownload(file.name) }));
   }
 
   .download {
+    flex: none;
     padding: var(--space-1) var(--space-4);
     border: var(--border-width) solid var(--color-text);
     border-radius: var(--radius-md);
