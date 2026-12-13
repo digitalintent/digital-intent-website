@@ -6,23 +6,34 @@
 // "Brand page: Analog, with Digital examples shown as objects").
 //
 // Each section has its heading on the left and its content on the right on
-// wide screens. Linked from the footer, not the main navigation. No
-// JavaScript: the download menus are native disclosures. Prints to a short
+// wide screens. Linked from the footer, not the main navigation. The
+// download menus are native disclosures; a small script in LogoTile only
+// closes them on an outside click, a file pick or Escape. Prints to a short
 // PDF with no header, footer or transect. Copy is in content/brand.ts and
-// needs Reed's approval (AGENTS.md).
+// changes to it need a person's approval (AGENTS.md).
 import { render } from 'astro:content';
 import { brandPage } from '../../content/brand';
+import { home } from '../../content/home';
+import { Picture } from 'astro:assets';
 import LogoTile from '../components/brand/LogoTile.astro';
+import ObjectCarousel from '../components/brand/ObjectCarousel.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { checkAllListed, describeDownload, tokenHex } from '../lib/brand-page';
 import { getPage } from '../lib/pages';
-import { isPlaceholder } from '../lib/placeholder';
 
 const page = await getPage('brand');
 const { Content } = await render(page);
 
-const { logos, colour, type, emphasis, objects, share } = brandPage;
-const sections = [logos, colour, type, emphasis, objects, share];
+const { logos, colour, type, emphasis, objects, imagery } = brandPage;
+const sections = [logos, colour, type, emphasis, objects, imagery];
+
+// The example photo is one of Home's, so its alt text and details are shared.
+const photo = home.hero.images.find((image) => image.label === imagery.photo);
+if (!photo) {
+  throw new Error(
+    `No photo on Home labelled "${imagery.photo}" (content/brand.ts)`,
+  );
+}
 
 const families = logos.families.map((family) => ({
   ...family,
@@ -44,14 +55,12 @@ const parts = (text: string, phrase: string) => {
   const at = text.indexOf(phrase);
   return [text.slice(0, at), phrase, text.slice(at + phrase.length)];
 };
-const [paperBefore, paperMark, paperAfter] = parts(
-  emphasis.paper.text,
-  emphasis.paper.mark,
-);
-const [screenBefore, screenMark, screenAfter] = parts(
-  emphasis.screen.text,
-  emphasis.screen.mark,
-);
+const { highlighter, pen, selected } = emphasis;
+const [hiBefore, hiMark, hiAfter] = parts(highlighter.text, highlighter.mark);
+const [selBefore, selMark, selAfter] = parts(selected.text, selected.mark);
+// The pen line has two marks: a circle, then an underline later in the line.
+const [penBefore, penCircle, penRest] = parts(pen.text, pen.circle);
+const [penMiddle, penUnderline, penAfter] = parts(penRest!, pen.underline);
 const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
   /^https?:\/\//,
   '',
@@ -84,6 +93,14 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
         {paragraphs(logos.intro).map((p) => (
           <p>{p}</p>
         ))}
+        <div class="faq">
+          {logos.formats.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
       <div class="body">
         {families.map((family) => (
@@ -113,6 +130,11 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
         {paragraphs(colour.intro).map((p) => (
           <p>{p}</p>
         ))}
+        <ul class="rules">
+          {colour.rules.map((rule) => (
+            <li>{rule}</li>
+          ))}
+        </ul>
       </div>
       <ul class="body swatches">
         {swatches.map((s) => (
@@ -152,9 +174,6 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
             </li>
           ))}
         </ul>
-        {type.notes.map((n) => (
-          <p class="note">{n}</p>
-        ))}
       </div>
     </section>
 
@@ -165,18 +184,57 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
         {paragraphs(emphasis.intro).map((p) => (
           <p>{p}</p>
         ))}
+        <ul class="rules">
+          {emphasis.rules.map((rule) => (
+            <li>{rule}</li>
+          ))}
+        </ul>
       </div>
       <div class="body examples">
-        <p class="example paper">
-          {paperBefore}
-          <mark class="highlighter">{paperMark}</mark>
-          {paperAfter}
-        </p>
-        <p class="example screen" data-theme="digital">
-          {screenBefore}
-          <mark class="selected">{screenMark}</mark>
-          {screenAfter}
-        </p>
+        <figure class="example-card">
+          <figcaption class="label">{highlighter.label}</figcaption>
+          <p class="example paper">
+            {hiBefore}
+            <mark class="highlighter">{hiMark}</mark>
+            {hiAfter}
+          </p>
+        </figure>
+        <figure class="example-card">
+          <figcaption class="label">{pen.label}</figcaption>
+          <p class="example paper">
+            {penBefore}
+            <span class="pen circle">
+              {penCircle}
+              <svg
+                viewBox="0 0 200 60"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M30 9 C 70 1, 160 2, 190 20 C 204 32, 170 54, 100 55 C 40 56, 4 46, 8 28 C 11 15, 40 6, 82 5" />
+              </svg>
+            </span>
+            {penMiddle}
+            <span class="pen underline">
+              {penUnderline}
+              <svg
+                viewBox="0 0 200 12"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M3 8 C 40 4, 90 9, 130 6 S 185 3, 197 7" />
+              </svg>
+            </span>
+            {penAfter}
+          </p>
+        </figure>
+        <figure class="example-card">
+          <figcaption class="label">{selected.label}</figcaption>
+          <p class="example screen" data-theme="digital">
+            {selBefore}
+            <mark class="selected">{selMark}</mark>
+            {selAfter}
+          </p>
+        </figure>
       </div>
     </section>
 
@@ -188,62 +246,41 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
           <p>{p}</p>
         ))}
       </div>
-      <ul class="body objects">
-        {objects.items.map((o) => (
-          <li>
-            <div class="stage" aria-hidden="true">
-              {o.kind === 'index-card' && (
-                <div class="index-card">
-                  <span class="card-title">For teachers</span>
-                </div>
-              )}
-              {o.kind === 'file-folder' && (
-                <div class="folder">
-                  <span class="folder-tab">lesson 1</span>
-                  <span class="folder-body">
-                    <span class="sheet" />
-                  </span>
-                </div>
-              )}
-              {o.kind === 'keycap' && (
-                <div class="keys" data-theme="digital">
-                  <span class="key">index</span>
-                  <span class="key">esc</span>
-                </div>
-              )}
-              {o.kind === 'window' && (
-                <div class="window" data-theme="digital">
-                  <span class="window-bar">valleyview</span>
-                  <span class="window-body">&gt; apply</span>
-                </div>
-              )}
-            </div>
-            <span class="object-name">{o.name}</span>
-            <span class="role">{o.where}</span>
-          </li>
-        ))}
-      </ul>
+      <div class="body">
+        <div class="centred">
+          <ObjectCarousel items={objects.items} label={objects.heading} />
+        </div>
+      </div>
     </section>
 
-    <section class="part" id={share.id} aria-labelledby={`${share.id}-h`}>
+    <section class="part" id={imagery.id} aria-labelledby={`${imagery.id}-h`}>
       <div class="side">
-        <h2 id={`${share.id}-h`}>{share.heading}</h2>
-        {share.approval && <p class="tk">{share.approval}</p>}
-        {paragraphs(share.intro).map((p) => (
+        <h2 id={`${imagery.id}-h`}>{imagery.heading}</h2>
+        {imagery.approval && <p class="tk">{imagery.approval}</p>}
+        {paragraphs(imagery.intro).map((p) => (
           <p>{p}</p>
         ))}
-      </div>
-      <div class="body">
-        <h3>Two things we do ask</h3>
-        <ul class="asks">
-          {share.asks.map((a) => (
-            <li>{a}</li>
+        <ul class="rules">
+          {imagery.rules.map((rule) => (
+            <li>{rule}</li>
           ))}
         </ul>
-        <p class:list={['contact', { tk: isPlaceholder(share.contact) }]}>
-          {share.contact}
-        </p>
       </div>
+      <figure class="body photo">
+        <Picture
+          src={photo.src}
+          alt={photo.alt}
+          formats={['avif', 'webp']}
+          quality={60}
+          widths={[480, 800, 1200]}
+          sizes="(width >= 64rem) 34rem, 100vw"
+          loading="lazy"
+        />
+        <figcaption>
+          <span class="name">{photo.label}</span>, {photo.place}.{' '}
+          <span class="role">{photo.taken}</span>
+        </figcaption>
+      </figure>
     </section>
 
     <p class="version">Design system v{brandPage.version}</p>
@@ -287,8 +324,7 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
   .tk,
   .code,
   .version,
-  .window-bar,
-  .window-body {
+  .label {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
   }
@@ -320,6 +356,37 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
 
   .body {
     min-inline-size: 0;
+  }
+
+  /* Questions under a section's intro, like the Valleyview FAQ. */
+  .faq {
+    max-inline-size: var(--width-prose);
+    margin-block-end: var(--space-4);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .faq details {
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+
+  .faq summary {
+    padding-block: var(--space-3);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+  }
+
+  .side .faq p {
+    margin-block: 0 var(--space-3);
+  }
+
+  .rules {
+    max-inline-size: var(--width-prose);
+    margin: 0 0 var(--space-4);
+    padding-inline-start: var(--space-5);
+  }
+
+  .rules li + li {
+    margin-block-start: var(--space-2);
   }
 
   h3 {
@@ -375,8 +442,7 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
   }
 
   .swatch-name,
-  .font-name,
-  .object-name {
+  .font-name {
     font-weight: var(--font-weight-bold);
   }
 
@@ -429,145 +495,112 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
     print-color-adjust: exact;
   }
 
+  /* Beige, the ground the rules talk about. */
   .example.paper {
-    background: var(--color-card);
+    background: var(--color-bg);
   }
 
   mark {
     color: var(--color-on-highlight);
   }
 
+  /* Highlighter: a hand-pulled swipe, uneven at the ends. */
   .highlighter {
-    padding: 0.05em 0.2em;
-    border-radius: 0.3em 0.15em 0.35em 0.2em;
+    padding: 0.05em 0.3em 0.1em 0.2em;
+    margin-inline: -0.1em;
+    border-radius: 0.6em 0.25em 0.7em 0.3em / 0.35em 0.6em 0.3em 0.55em;
     background: var(--color-highlight);
+    box-decoration-break: clone;
   }
 
+  /* Selected text: crisp and square, the way a screen selects. */
   .selected {
-    background: var(--color-accent);
+    padding: 0.08em 0;
+    border-radius: 0;
+    background: var(--color-highlight);
+    box-decoration-break: clone;
   }
 
-  /* Objects */
-  .objects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stage {
+  .example-card {
     display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    margin-block-end: var(--space-2);
-    padding: var(--space-4);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    print-color-adjust: exact;
-  }
-
-  .index-card {
-    inline-size: 80%;
-    aspect-ratio: 5 / 3;
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-sm);
-    background:
-      linear-gradient(var(--color-red), var(--color-red)) left 1rem top 2.4rem /
-        calc(100% - 2rem) 2px no-repeat,
-      repeating-linear-gradient(
-        transparent 0 1.1rem,
-        var(--color-card-rule) 1.1rem calc(1.1rem + 1px)
-      ),
-      var(--color-card);
-    background-position-y: 0, 0.75rem, 0;
-  }
-
-  .card-title {
-    font-weight: var(--font-weight-bold);
-  }
-
-  .folder {
-    display: flex;
-    flex-direction: column;
-    inline-size: 80%;
-  }
-
-  .folder-tab {
-    align-self: flex-start;
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-    background: var(--color-navy);
-    color: var(--color-paper);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-  }
-
-  .folder-body {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 2 / 1;
-    border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md);
-    background: var(--color-navy);
-  }
-
-  .sheet {
-    inline-size: 70%;
-    block-size: 70%;
-    border-radius: var(--radius-sm);
-    background:
-      repeating-linear-gradient(
-        transparent 0 0.6rem,
-        var(--color-card-rule) 0.6rem calc(0.6rem + 1px)
-      ),
-      var(--color-card);
-  }
-
-  .keys {
-    display: flex;
-    gap: var(--space-3);
-    padding: var(--space-4);
-    border-radius: var(--radius-lg);
-  }
-
-  .key {
-    padding: var(--space-2) var(--space-4);
-    border: var(--border-width) solid var(--color-key-edge);
-    border-block-start-color: var(--color-key-edge-top);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    box-shadow: 0 4px 0 var(--color-key-lip);
-    font-family: var(--font-mono);
-  }
-
-  .window {
-    display: flex;
-    flex-direction: column;
-    inline-size: 85%;
-    overflow: hidden;
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-lg);
-  }
-
-  .window-bar {
-    padding: var(--space-1) var(--space-3);
-    background: var(--color-surface);
-    color: var(--color-label);
-  }
-
-  .window-body {
-    padding: var(--space-4) var(--space-3);
-  }
-
-  /* Make something */
-  .asks {
-    margin: var(--space-3) 0 var(--space-5);
-    padding-inline-start: var(--space-5);
-    max-inline-size: var(--width-prose);
-  }
-
-  .asks li + li {
-    margin-block-start: var(--space-2);
-  }
-
-  .contact {
+    gap: var(--space-2);
+    align-content: start;
     margin: 0;
+  }
+
+  .label {
+    color: var(--color-text-muted);
+  }
+
+  /* Red pen marks, drawn as if by hand. Analog only. */
+  .pen {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .pen svg {
+    position: absolute;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .pen path {
+    fill: none;
+    stroke: var(--color-marker);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .circle {
+    margin-inline: 0.2em 0.4em;
+  }
+
+  .circle svg {
+    inset: -0.3em -0.45em -0.25em;
+    inline-size: calc(100% + 0.9em);
+    block-size: calc(100% + 0.55em);
+  }
+
+  .underline svg {
+    inset-inline: -0.1em;
+    inset-block-end: -0.3em;
+    inline-size: calc(100% + 0.2em);
+    block-size: 0.4em;
+  }
+
+  /* Objects: the carousel is centred in the space beside the text. */
+  .centred {
+    display: grid;
+    justify-items: center;
+  }
+
+  .centred > :global(*) {
+    inline-size: 100%;
+  }
+
+  /* Imagery */
+  /* Centred in the space beside the text. */
+  .photo {
+    display: grid;
+    align-content: start;
+    justify-self: center;
+    inline-size: 100%;
+    gap: var(--space-2);
+    max-inline-size: 34rem;
+    margin: 0;
+  }
+
+  .photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .photo figcaption {
+    font-size: var(--text-sm);
   }
 
   .version {
@@ -592,8 +625,7 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
   /* Four across where there is room: one row per logo family. */
   @media (width >= 48rem) {
     .tiles,
-    .swatches,
-    .objects {
+    .swatches {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }

@@ -2,7 +2,8 @@
 // One version of a logo on the brand page: the logo on the ground it is made
 // for, a Download button for the largest PNG, and a menu beside it with every
 // file, its format and its size. The menu is a native disclosure, so it works
-// without JavaScript. File details come from the files (src/lib/brand-page).
+// without JavaScript. With JavaScript it also closes when you click outside
+// it, pick a file or press Escape. File details come from the files (src/lib/brand-page).
 import type { DownloadInfo } from '../../lib/brand-page';
 
 interface Props {
@@ -35,7 +36,7 @@ const name = `${family}, ${label.toLowerCase()}`;
         PNG: {name}, {main.dimensions}
       </span>
     </a>
-    <details class="more">
+    <details class="more" data-file-menu>
       <summary>
         <span aria-hidden="true">▾</span>
         <span class="visually-hidden">More files: {name}</span>
@@ -59,6 +60,32 @@ const name = `${family}, ${label.toLowerCase()}`;
     PNG · {main.dimensions} · {main.size}
   </p>
 </figure>
+
+<script>
+  // Close open file menus on a click outside them or on a file, and on
+  // Escape. Without this the menu still opens and closes with its button.
+  const openMenus = () =>
+    document.querySelectorAll<HTMLDetailsElement>(
+      'details[data-file-menu][open]',
+    );
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    for (const menu of openMenus()) {
+      if (!menu.contains(target) || target.closest('.menu a'))
+        menu.open = false;
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const menu of openMenus()) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>
 
 <style>
   .tile {

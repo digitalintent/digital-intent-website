@@ -1,6 +1,6 @@
 ---
 title: Brand guide
-description: Digital Intent's logos, colours and fonts, free to download and use. For team members, volunteers, students and partners.
+description: Digital Intent's logos, colours and fonts in one place, for our team, volunteers and partners.
 ---
 
-Our logos, colours and fonts, free for anyone making something with Digital Intent. This is a starting point, not a rulebook: try things, make new things, and show us what works. [TK: Reed to approve]
+This page has our logos, colours and fonts, with short notes on how to use them. It's mainly for our team, volunteers and partners, so the files are easy to find when you need them.

@@ -1,16 +1,14 @@
 // Brand page (/brand). A short, friendly version of the Digital Intent design
 // system (v2.1, December 12, 2026) for directors, partners, volunteers and
 // anyone after a logo. It is a starting point, not a rulebook: the brand is
-// meant to grow. Facts come from the design system. Drafted by Claude; Reed
-// approves the copy before merge (AGENTS.md), and each section carries a
-// visible [TK] note until then.
+// meant to grow. Facts come from the design system. Drafted by Claude and
+// approved by Reed (AGENTS.md). A section's copy that changes later and
+// needs approval again can carry an `approval` [TK] note until it's approved.
 //
 // File names are stable URLs: they must match public/brand/downloads/
 // exactly and never change. The build fails if one is missing or a file in
 // that folder isn't listed here.
 import { brandPageSchema } from '../src/schemas/brand';
-
-const approval = '[TK: Reed to approve]';
 
 /** The four versions most logos come in, with their file names. */
 const versions = (base: string, analog: string[], digital: string[]) => [
@@ -42,9 +40,20 @@ export const brandPage = brandPageSchema.parse({
   logos: {
     id: 'logos',
     heading: 'Logos',
-    approval,
     intro:
-      'Every logo here is free to download. Download gives you a PNG, which works almost anywhere. The arrow beside it has an SVG, which stays sharp at any size, and other PNG sizes.\n\nPick the one that looks right on your background.',
+      'Each logo can be downloaded as an SVG or a PNG, depending on how you plan to use it. Use the SVG when your app supports it.',
+    formats: [
+      {
+        question: 'What’s a PNG?',
+        answer:
+          'PNG stands for Portable Network Graphics. A PNG is an image made of pixels, and it works almost anywhere: documents, slides, social posts and email. It can look blurry if you make it bigger than its size, so pick a size at least as big as you need.',
+      },
+      {
+        question: 'What’s an SVG?',
+        answer:
+          'SVG stands for Scalable Vector Graphics. An SVG is made of shapes instead of pixels, so it stays sharp at any size. It’s best for print, signs and websites, or when a designer asks for a vector file. A few apps can’t open SVGs. If yours can’t, use a PNG.',
+      },
+    ],
     families: [
       {
         name: 'Wordmark',
@@ -95,16 +104,44 @@ export const brandPage = brandPageSchema.parse({
           },
         ],
       },
+      {
+        name: 'Full name',
+        note: 'Our full name, Digital Intent Learning Society. For letterheads, forms and anywhere the legal name matters.',
+        versions: [
+          {
+            label: 'For light backgrounds',
+            ground: 'paper',
+            files: [
+              'full-name-analog.svg',
+              'full-name-analog-1200.png',
+              'full-name-analog-2400.png',
+            ],
+          },
+          {
+            label: 'Black, one colour',
+            ground: 'paper',
+            files: [
+              'full-name-mono-black.svg',
+              'full-name-mono-black-1200.png',
+              'full-name-mono-black-2400.png',
+            ],
+          },
+        ],
+      },
     ],
-    more: 'Looking for something else, like the full-name logo for a letterhead? Ask us. The rest of our logo files are in the team Drive.',
+    more: 'Looking for something else? Ask us. The rest of our logo files are in the team Drive.',
   },
 
   colour: {
     id: 'colour',
     heading: 'Colour',
-    approval,
-    intro:
-      'Navy and beige do most of the work. Think of beige as paper and navy as a screen. Lime and red are accents, and a little goes a long way.\n\nNavy on beige and beige on navy are always easy to read. Lime disappears on beige, so there it only goes behind navy text, like a highlighter.',
+    intro: 'Navy and beige do most of the work. Lime and red are accents.',
+    rules: [
+      'Put navy text on beige, or beige text on navy. Both are always easy to read.',
+      'Use lime on navy. On beige, only use it behind navy text, like a highlighter.',
+      'Use red for small marks on beige, like the cursor.',
+      'A little lime or red goes a long way.',
+    ],
     swatches: [
       {
         token: 'color-navy',
@@ -132,8 +169,7 @@ export const brandPage = brandPageSchema.parse({
   type: {
     id: 'type',
     heading: 'Type',
-    approval,
-    intro: 'All our fonts are free, so anyone can use them.',
+    intro: 'Our fonts are free and available on Google Fonts.',
     fonts: [
       {
         name: 'Source Sans 3',
@@ -147,39 +183,32 @@ export const brandPage = brandPageSchema.parse({
         href: 'https://fonts.google.com/specimen/Source+Code+Pro',
         sample: 'mono',
       },
-      {
-        name: 'Hanken Grotesk',
-        use: 'Headlines on posters, slides and social posts. It’s also the font in our logo.',
-        href: 'https://fonts.google.com/specimen/Hanken+Grotesk',
-      },
-      {
-        name: 'Chakra Petch',
-        use: 'Headlines on student pieces, like the Valleyview Grant.',
-        href: 'https://fonts.google.com/specimen/Chakra+Petch',
-      },
-      {
-        name: 'Martian Mono',
-        use: 'Labels on student pieces.',
-        href: 'https://fonts.google.com/specimen/Martian+Mono',
-      },
-    ],
-    notes: [
-      'Naming a Nation or a place in its own language? Use Source Sans 3. The other fonts are missing some of the letters these names need.',
-      'In Canva, Hanken Grotesk is free. If Source Sans 3 isn’t there, Source Sans Pro is the same design.',
     ],
   },
 
   emphasis: {
     id: 'emphasis',
     heading: 'Emphasis',
-    approval,
     intro:
-      'To make a phrase stand out, mark it. On beige it looks like a highlighter. On navy it looks like selected text. One or two marks is usually plenty.',
-    paper: {
+      'To make a phrase stand out, mark it. Use one kind of mark at a time, and no more than two marks.',
+    rules: [
+      'On beige, use a lime highlighter or a red pen mark, but not both together.',
+      'On navy, show emphasis as selected text. Never use red pen on navy.',
+      'Draw pen marks by hand when you can. They should look like a person made them.',
+    ],
+    highlighter: {
+      label: 'Beige: highlighter',
       text: 'Bring a question about the apps your class uses.',
       mark: 'Bring a question',
     },
-    screen: {
+    pen: {
+      label: 'Beige: red pen',
+      text: 'Ask what an app does with the data it collects.',
+      circle: 'Ask',
+      underline: 'the data it collects',
+    },
+    selected: {
+      label: 'Navy: selected text',
       text: 'Find out what this app collects.',
       mark: 'what this app collects',
     },
@@ -188,43 +217,51 @@ export const brandPage = brandPageSchema.parse({
   objects: {
     id: 'objects',
     heading: 'Objects',
-    approval,
     intro:
-      'We like to make things look like real objects from a classroom or a screen. Borrow these, change them, or make your own. A good one is something a teacher or a technologist would recognise right away.',
+      'Our brand speaks to two worlds, the analog and the digital. One way we do that is by making and using objects from both: things you’d find in a classroom, and things you’d find on a screen.\n\nThese are a few examples. There’s lots of room for more, and we’re open to new ideas.',
     items: [
       {
-        kind: 'index-card',
-        name: 'Index card',
-        where: 'The teacher route on Home',
-      },
-      {
-        kind: 'file-folder',
-        name: 'File folder',
-        where: 'Lessons on the Teachers page',
-      },
-      {
-        kind: 'keycap',
-        name: 'Keycaps',
-        where: 'The phone menu and buttons',
+        kind: 'library-card',
+        name: 'Library card',
+        world: 'Analog',
+        ground: 'paper',
+        where: 'The Teacher Library on Home',
       },
       {
         kind: 'window',
         name: 'Window',
-        where: 'The Valleyview route on Home',
+        world: 'Digital',
+        ground: 'paper',
+        where: 'The Valleyview Grant on Home',
+      },
+      {
+        kind: 'index-card',
+        name: 'Index card',
+        world: 'Analog',
+        ground: 'paper',
+        where: 'The teacher route on Home',
+      },
+      {
+        kind: 'keycaps',
+        name: 'Keycaps',
+        world: 'Digital',
+        ground: 'navy',
+        where: 'The phone menu',
       },
     ],
   },
 
-  share: {
-    id: 'share',
-    heading: 'Make something',
-    approval,
+  imagery: {
+    id: 'imagery',
+    heading: 'Imagery',
     intro:
-      'This brand is meant to grow. If you make something new with it, or something doesn’t work, tell us. That’s how this page gets better.',
-    asks: [
-      'Skip stock photos. Real moments are better, even simple ones.',
-      'Only share a photo of a student with signed consent from them, and from a parent or guardian if they’re under 19.',
+      'We always choose real photos over stock photos or AI-generated images.',
+    rules: [
+      'Use photos of real places and people. Real moments are better, even simple ones.',
+      'Don’t use AI-generated images or video that try to show or recreate real scenes.',
+      'AI is fine to use for graphics, but hand-drawn or hand-designed work is preferred.',
     ],
-    contact: '[TK: where to send things, for example an email address]',
+    /** One of the photos on Home, by its label there. */
+    photo: 'Johnson Street Bridge',
   },
 });
