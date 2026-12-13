@@ -1,0 +1,715 @@
+---
+// Brand guide (/brand): Digital Intent's logos, colours and fonts for people
+// who aren't designers: directors, partners, volunteers, anyone after a logo.
+// A short, friendly version of the design system (v2.1), not a rulebook.
+// Analog page; Digital examples are objects on the paper (design system:
+// "Brand page: Analog, with Digital examples shown as objects").
+//
+// Each section has its heading on the left and its content on the right on
+// wide screens. Linked from the footer, not the main navigation. The
+// download menus are native disclosures; a small script in LogoTile only
+// closes them on an outside click, a file pick or Escape. Prints to a short
+// PDF with no header, footer or transect. Copy is in content/brand.ts and
+// changes to it need a person's approval (AGENTS.md).
+import { render } from 'astro:content';
+import { brandPage } from '../../content/brand';
+import { home } from '../../content/home';
+import { Picture } from 'astro:assets';
+import LogoTile from '../components/brand/LogoTile.astro';
+import ObjectCarousel from '../components/brand/ObjectCarousel.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { checkAllListed, describeDownload, tokenHex } from '../lib/brand-page';
+import { getPage } from '../lib/pages';
+
+const page = await getPage('brand');
+const { Content } = await render(page);
+
+const { logos, colour, type, emphasis, objects, imagery } = brandPage;
+const sections = [logos, colour, type, emphasis, objects, imagery];
+
+// The example photo is one of Home's, so its alt text and details are shared.
+const photo = home.hero.images.find((image) => image.label === imagery.photo);
+if (!photo) {
+  throw new Error(
+    `No photo on Home labelled "${imagery.photo}" (content/brand.ts)`,
+  );
+}
+
+const families = logos.families.map((family) => ({
+  ...family,
+  versions: family.versions.map((v) => ({
+    ...v,
+    files: v.files.map(describeDownload),
+  })),
+}));
+checkAllListed(
+  logos.families.flatMap((f) => f.versions.flatMap((v) => v.files)),
+);
+
+const swatches = colour.swatches.map((s) => ({ ...s, hex: tokenHex(s.token) }));
+
+const paragraphs = (text: string) => text.split(/\n\s*\n/);
+
+// Split a line around the phrase that is marked, for the emphasis examples.
+const parts = (text: string, phrase: string) => {
+  const at = text.indexOf(phrase);
+  return [text.slice(0, at), phrase, text.slice(at + phrase.length)];
+};
+const { highlighter, pen, selected } = emphasis;
+const [hiBefore, hiMark, hiAfter] = parts(highlighter.text, highlighter.mark);
+const [selBefore, selMark, selAfter] = parts(selected.text, selected.mark);
+// The pen line has two marks: a circle, then an underline later in the line.
+const [penBefore, penCircle, penRest] = parts(pen.text, pen.circle);
+const [penMiddle, penUnderline, penAfter] = parts(penRest!, pen.underline);
+const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
+  /^https?:\/\//,
+  '',
+);
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <article class="guide">
+    <header class="intro">
+      <h1>{page.data.heading ?? page.data.title}</h1>
+      <div class="lede">
+        <Content />
+      </div>
+      <nav class="jump" aria-label="On this page">
+        <ul>
+          {sections.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{s.heading}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p class="print-only">Logo files: {downloadsUrl}</p>
+    </header>
+
+    <section class="part" id={logos.id} aria-labelledby={`${logos.id}-h`}>
+      <div class="side">
+        <h2 id={`${logos.id}-h`}>{logos.heading}</h2>
+        {logos.approval && <p class="tk">{logos.approval}</p>}
+        {paragraphs(logos.intro).map((p) => (
+          <p>{p}</p>
+        ))}
+        <div class="faq">
+          {logos.formats.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+      <div class="body">
+        {families.map((family) => (
+          <div class="family">
+            <h3>{family.name}</h3>
+            <p class="note">{family.note}</p>
+            <div class="tiles">
+              {family.versions.map((v) => (
+                <LogoTile
+                  family={family.name}
+                  label={v.label}
+                  ground={v.ground}
+                  files={v.files}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+        <p class="note">{logos.more}</p>
+      </div>
+    </section>
+
+    <section class="part" id={colour.id} aria-labelledby={`${colour.id}-h`}>
+      <div class="side">
+        <h2 id={`${colour.id}-h`}>{colour.heading}</h2>
+        {colour.approval && <p class="tk">{colour.approval}</p>}
+        {paragraphs(colour.intro).map((p) => (
+          <p>{p}</p>
+        ))}
+        <ul class="rules">
+          {colour.rules.map((rule) => (
+            <li>{rule}</li>
+          ))}
+        </ul>
+      </div>
+      <ul class="body swatches">
+        {swatches.map((s) => (
+          <li>
+            <span class="chip" style={`background: var(--${s.token})`} />
+            <span class="swatch-name">{s.name}</span>
+            <span class="code">{s.hex}</span>
+            <span class="role">{s.role}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="part" id={type.id} aria-labelledby={`${type.id}-h`}>
+      <div class="side">
+        <h2 id={`${type.id}-h`}>{type.heading}</h2>
+        {type.approval && <p class="tk">{type.approval}</p>}
+        {paragraphs(type.intro).map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+      <div class="body">
+        <ul class="fonts">
+          {type.fonts.map((f) => (
+            <li class:list={['font', f.sample]}>
+              <span class="font-name">{f.name}</span>
+              {f.sample && (
+                <span class="sample" aria-hidden="true">
+                  Aa Bb 123
+                </span>
+              )}
+              <span class="role">{f.use}</span>
+              <a href={f.href}>
+                Get {f.name}
+                <span class="visually-hidden"> (Google Fonts)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="part" id={emphasis.id} aria-labelledby={`${emphasis.id}-h`}>
+      <div class="side">
+        <h2 id={`${emphasis.id}-h`}>{emphasis.heading}</h2>
+        {emphasis.approval && <p class="tk">{emphasis.approval}</p>}
+        {paragraphs(emphasis.intro).map((p) => (
+          <p>{p}</p>
+        ))}
+        <ul class="rules">
+          {emphasis.rules.map((rule) => (
+            <li>{rule}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="body examples">
+        <figure class="example-card">
+          <figcaption class="label">{highlighter.label}</figcaption>
+          <p class="example paper">
+            {hiBefore}
+            <mark class="highlighter">{hiMark}</mark>
+            {hiAfter}
+          </p>
+        </figure>
+        <figure class="example-card">
+          <figcaption class="label">{pen.label}</figcaption>
+          <p class="example paper">
+            {penBefore}
+            <span class="pen circle">
+              {penCircle}
+              <svg
+                viewBox="0 0 200 60"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M30 9 C 70 1, 160 2, 190 20 C 204 32, 170 54, 100 55 C 40 56, 4 46, 8 28 C 11 15, 40 6, 82 5" />
+              </svg>
+            </span>
+            {penMiddle}
+            <span class="pen underline">
+              {penUnderline}
+              <svg
+                viewBox="0 0 200 12"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M3 8 C 40 4, 90 9, 130 6 S 185 3, 197 7" />
+              </svg>
+            </span>
+            {penAfter}
+          </p>
+        </figure>
+        <figure class="example-card">
+          <figcaption class="label">{selected.label}</figcaption>
+          <p class="example screen" data-theme="digital">
+            {selBefore}
+            <mark class="selected">{selMark}</mark>
+            {selAfter}
+          </p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="part" id={objects.id} aria-labelledby={`${objects.id}-h`}>
+      <div class="side">
+        <h2 id={`${objects.id}-h`}>{objects.heading}</h2>
+        {objects.approval && <p class="tk">{objects.approval}</p>}
+        {paragraphs(objects.intro).map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+      <div class="body">
+        <div class="centred">
+          <ObjectCarousel items={objects.items} label={objects.heading} />
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id={imagery.id} aria-labelledby={`${imagery.id}-h`}>
+      <div class="side">
+        <h2 id={`${imagery.id}-h`}>{imagery.heading}</h2>
+        {imagery.approval && <p class="tk">{imagery.approval}</p>}
+        {paragraphs(imagery.intro).map((p) => (
+          <p>{p}</p>
+        ))}
+        <ul class="rules">
+          {imagery.rules.map((rule) => (
+            <li>{rule}</li>
+          ))}
+        </ul>
+      </div>
+      <figure class="body photo">
+        <Picture
+          src={photo.src}
+          alt={photo.alt}
+          formats={['avif', 'webp']}
+          quality={60}
+          widths={[480, 800, 1200]}
+          sizes="(width >= 64rem) 34rem, 100vw"
+          loading="lazy"
+        />
+        <figcaption>
+          <span class="name">{photo.label}</span>, {photo.place}.{' '}
+          <span class="role">{photo.taken}</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <p class="version">Design system v{brandPage.version}</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  h1 {
+    margin: 0;
+  }
+
+  .lede {
+    max-inline-size: 48rem;
+    margin-block-start: var(--space-5);
+    font-size: var(--text-xl);
+  }
+
+  .lede :global(p) {
+    margin: 0;
+  }
+
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .jump a {
+    color: var(--color-text);
+    text-underline-offset: 0.2em;
+  }
+
+  .tk,
+  .code,
+  .version,
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .tk,
+  .note,
+  .role,
+  .version {
+    color: var(--color-text-muted);
+  }
+
+  /* Heading and intro on the left, the content on the right. */
+  .part {
+    display: grid;
+    gap: var(--space-5) var(--space-8);
+    padding-block: var(--space-7);
+    border-block-start: var(--border-width) solid var(--color-border);
+    scroll-margin-block-start: var(--space-8);
+  }
+
+  .side h2 {
+    margin: 0 0 var(--space-2);
+  }
+
+  .side p {
+    margin: 0 0 var(--space-4);
+    max-inline-size: var(--width-prose);
+  }
+
+  .body {
+    min-inline-size: 0;
+  }
+
+  /* Questions under a section's intro, like the Valleyview FAQ. */
+  .faq {
+    max-inline-size: var(--width-prose);
+    margin-block-end: var(--space-4);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .faq details {
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+
+  .faq summary {
+    padding-block: var(--space-3);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+  }
+
+  .side .faq p {
+    margin-block: 0 var(--space-3);
+  }
+
+  .rules {
+    max-inline-size: var(--width-prose);
+    margin: 0 0 var(--space-4);
+    padding-inline-start: var(--space-5);
+  }
+
+  .rules li + li {
+    margin-block-start: var(--space-2);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  .note {
+    margin: var(--space-1) 0 var(--space-4);
+  }
+
+  /* Logos */
+  .family + .family {
+    margin-block-start: var(--space-7);
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
+    margin-block-end: var(--space-2);
+  }
+
+  /* Colour */
+  .swatches,
+  .fonts,
+  .objects {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .swatches li,
+  .objects li,
+  .font {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .chip {
+    block-size: 7rem;
+    margin-block-end: var(--space-2);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    print-color-adjust: exact;
+  }
+
+  .swatch-name,
+  .font-name {
+    font-weight: var(--font-weight-bold);
+  }
+
+  /* Type */
+  .fonts {
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    margin-block-end: var(--space-5);
+  }
+
+  .font {
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .font-name {
+    font-size: var(--text-lg);
+  }
+
+  .sample {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+  }
+
+  .mono .sample {
+    font-family: var(--font-mono);
+  }
+
+  .font a {
+    margin-block-start: auto;
+    padding-block-start: var(--space-2);
+    color: var(--color-text);
+    text-underline-offset: 0.2em;
+  }
+
+  /* Emphasis */
+  .examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-5);
+    align-content: start;
+  }
+
+  .example {
+    margin: 0;
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-xl);
+    print-color-adjust: exact;
+  }
+
+  /* Beige, the ground the rules talk about. */
+  .example.paper {
+    background: var(--color-bg);
+  }
+
+  mark {
+    color: var(--color-on-highlight);
+  }
+
+  /* Highlighter: a hand-pulled swipe, uneven at the ends. */
+  .highlighter {
+    padding: 0.05em 0.3em 0.1em 0.2em;
+    margin-inline: -0.1em;
+    border-radius: 0.6em 0.25em 0.7em 0.3em / 0.35em 0.6em 0.3em 0.55em;
+    background: var(--color-highlight);
+    box-decoration-break: clone;
+  }
+
+  /* Selected text: crisp and square, the way a screen selects. */
+  .selected {
+    padding: 0.08em 0;
+    border-radius: 0;
+    background: var(--color-highlight);
+    box-decoration-break: clone;
+  }
+
+  .example-card {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    margin: 0;
+  }
+
+  .label {
+    color: var(--color-text-muted);
+  }
+
+  /* Red pen marks, drawn as if by hand. Analog only. */
+  .pen {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .pen svg {
+    position: absolute;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .pen path {
+    fill: none;
+    stroke: var(--color-marker);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .circle {
+    margin-inline: 0.2em 0.4em;
+  }
+
+  .circle svg {
+    inset: -0.3em -0.45em -0.25em;
+    inline-size: calc(100% + 0.9em);
+    block-size: calc(100% + 0.55em);
+  }
+
+  .underline svg {
+    inset-inline: -0.1em;
+    inset-block-end: -0.3em;
+    inline-size: calc(100% + 0.2em);
+    block-size: 0.4em;
+  }
+
+  /* Objects: the carousel is centred in the space beside the text. */
+  .centred {
+    display: grid;
+    justify-items: center;
+  }
+
+  .centred > :global(*) {
+    inline-size: 100%;
+  }
+
+  /* Imagery */
+  /* Centred in the space beside the text. */
+  .photo {
+    display: grid;
+    align-content: start;
+    justify-self: center;
+    inline-size: 100%;
+    gap: var(--space-2);
+    max-inline-size: 34rem;
+    margin: 0;
+  }
+
+  .photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .photo figcaption {
+    font-size: var(--text-sm);
+  }
+
+  .version {
+    margin: 0;
+    padding-block: var(--space-5) var(--space-7);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .print-only {
+    display: none;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Four across where there is room: one row per logo family. */
+  @media (width >= 48rem) {
+    .tiles,
+    .swatches {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .part {
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    }
+  }
+
+  /* Print: a short PDF with no header, footer, transect or skip link. Each
+     section starts a page, and the download controls give way to one
+     address for the files. */
+  @media print {
+    @page {
+      margin: 16mm;
+    }
+
+    :global(.skip-link),
+    :global(.site-header),
+    :global(.site-footer) {
+      display: none !important;
+    }
+
+    :global(#main) {
+      padding: 0;
+    }
+
+    /* Smaller type, and the near-white card ground, so the PDF's white page
+       margins don't frame a beige box. Previews keep their grounds. */
+    :global(html) {
+      font-size: 87.5%;
+    }
+
+    :global(html),
+    :global(body) {
+      background: var(--color-card);
+    }
+
+    .guide,
+    .guide * {
+      print-color-adjust: exact;
+    }
+
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+
+    .intro {
+      padding-block: 0 var(--space-5);
+    }
+
+    .jump {
+      display: none;
+    }
+
+    .print-only {
+      display: block;
+      margin: var(--space-4) 0 0;
+      font-family: var(--font-mono);
+    }
+
+    .part {
+      grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+      gap: var(--space-6);
+      padding-block: 0;
+      border: 0;
+    }
+
+    .part + .part {
+      break-before: page;
+    }
+
+    .version {
+      border: 0;
+    }
+
+    .family {
+      break-inside: avoid;
+    }
+
+    .tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

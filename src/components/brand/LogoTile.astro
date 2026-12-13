@@ -1,0 +1,259 @@
+---
+// One version of a logo on the brand page: the logo on the ground it is made
+// for, a Download button for the largest PNG, and a menu beside it with every
+// file, its format and its size. The menu is a native disclosure, so it works
+// without JavaScript. With JavaScript it also closes when you click outside
+// it, pick a file or press Escape. File details come from the files (src/lib/brand-page).
+import type { DownloadInfo } from '../../lib/brand-page';
+
+interface Props {
+  /** The logo, e.g. "Wordmark". */
+  family: string;
+  /** The version, e.g. "For light backgrounds". */
+  label: string;
+  ground: 'paper' | 'navy';
+  files: DownloadInfo[];
+}
+
+const { family, label, ground, files } = Astro.props;
+const preview = files.find((f) => f.format === 'SVG') ?? files[0];
+const pngs = files.filter((f) => f.format === 'PNG');
+// The default download: the widest PNG, a good size for most uses.
+const main = pngs.reduce((a, b) => (b.width > a.width ? b : a), pngs[0]!);
+const name = `${family}, ${label.toLowerCase()}`;
+---
+
+<figure class="tile">
+  <div class="preview" data-theme={ground === 'navy' ? 'digital' : undefined}>
+    <img src={preview?.href} alt="" loading="lazy" decoding="async" />
+  </div>
+  <figcaption>{label}</figcaption>
+  <div class="get">
+    <a class="download" href={main.href} download={main.name}>
+      Download
+      <span class="visually-hidden">
+        {' '}
+        PNG: {name}, {main.dimensions}
+      </span>
+    </a>
+    <details class="more" data-file-menu>
+      <summary>
+        <span aria-hidden="true">▾</span>
+        <span class="visually-hidden">More files: {name}</span>
+      </summary>
+      <ul class="menu">
+        {files.map((file) => (
+          <li>
+            <a href={file.href} download={file.name}>
+              <span class="format">{file.format}</span>
+              <span class="detail">
+                {file.format === 'SVG' ? 'Any size' : file.dimensions} ·{' '}
+                {file.size}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  </div>
+  <p class="detail">
+    PNG · {main.dimensions} · {main.size}
+  </p>
+</figure>
+
+<script>
+  // Close open file menus on a click outside them or on a file, and on
+  // Escape. Without this the menu still opens and closes with its button.
+  const openMenus = () =>
+    document.querySelectorAll<HTMLDetailsElement>(
+      'details[data-file-menu][open]',
+    );
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    for (const menu of openMenus()) {
+      if (!menu.contains(target) || target.closest('.menu a'))
+        menu.open = false;
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const menu of openMenus()) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>
+
+<style>
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .preview {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .preview:not([data-theme]) {
+    background: var(--color-card);
+  }
+
+  .preview img {
+    inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: contain;
+  }
+
+  figcaption {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .get {
+    position: relative;
+    display: flex;
+    max-inline-size: 12rem;
+  }
+
+  .download,
+  summary {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    border: var(--border-width) solid var(--color-text);
+    color: var(--color-text);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+  }
+
+  .download {
+    flex: 1;
+    justify-content: center;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+  }
+
+  summary {
+    padding-inline: var(--space-3);
+    border-inline-start: 0;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .download:hover,
+  summary:hover,
+  .more[open] summary {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .menu {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-1));
+    inset-inline-start: 0;
+    z-index: 2;
+    min-inline-size: 16rem;
+    margin: 0;
+    padding: var(--space-1);
+    border: var(--border-width) solid var(--color-text);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    list-style: none;
+  }
+
+  .menu a {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .menu a:hover {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+
+  .format {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .detail {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .menu .detail {
+    white-space: nowrap;
+  }
+
+  .menu a:hover .detail {
+    color: inherit;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* On narrow screens the menu opens in place, below the button, so it
+     never runs off the edge. */
+  @media (width < 40rem) {
+    .get {
+      flex-wrap: wrap;
+      max-inline-size: none;
+    }
+
+    .more {
+      display: contents;
+    }
+
+    .menu {
+      position: static;
+      flex-basis: 100%;
+      min-inline-size: 0;
+      margin-block-start: var(--space-1);
+    }
+
+    .menu a {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .menu .detail {
+      white-space: normal;
+    }
+  }
+
+  @media print {
+    .tile {
+      break-inside: avoid;
+    }
+
+    .get {
+      display: none;
+    }
+  }
+</style>
