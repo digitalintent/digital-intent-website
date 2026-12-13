@@ -16,6 +16,8 @@ export interface DownloadInfo {
   format: 'SVG' | 'PNG';
   /** "Vector" for SVG, "600 × 153 px" for PNG. */
   dimensions: string;
+  /** Width in pixels for a PNG, 0 for an SVG. */
+  width: number;
   /** e.g. "11 KB". */
   size: string;
 }
@@ -40,6 +42,7 @@ export function describeDownload(name: string): DownloadInfo {
     href: `${downloadsPath}${name}`,
     format: png ? 'PNG' : 'SVG',
     dimensions,
+    width: png ? bytes.readUInt32BE(16) : 0,
     size: `${Math.max(1, Math.round(bytes.length / 1024))} KB`,
   };
 }
@@ -50,7 +53,7 @@ export function checkAllListed(names: readonly string[]): void {
   const missing = readdirSync(downloadsDir).filter((f) => !listed.has(f));
   if (missing.length > 0) {
     throw new Error(
-      `Brand downloads not listed in content/brand.ts: ${missing.join(', ')}`,
+      `Brand downloads not listed in content/brand.ts: ${missing.join(', ')}. Every file in public/brand/downloads/ must be on the page.`,
     );
   }
 }

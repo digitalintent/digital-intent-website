@@ -1,255 +1,102 @@
-// Brand page (/brand). A plain-language version of the Digital Intent design
-// system (v2.1, December 12, 2026) for team members, volunteers and partners.
-// Every fact here comes from that guide; nothing is added. Drafted by Claude;
-// it states brand rules, so Reed approves it before merge (AGENTS.md). Each
-// section carries a visible [TK] note until then.
+// Brand page (/brand). A short, friendly version of the Digital Intent design
+// system (v2.1, December 12, 2026) for directors, partners, volunteers and
+// anyone after a logo. It is a starting point, not a rulebook: the brand is
+// meant to grow. Facts come from the design system. Drafted by Claude; Reed
+// approves the copy before merge (AGENTS.md), and each section carries a
+// visible [TK] note until then.
 //
-// Download file names are stable URLs (email signatures hotlink the PNGs):
-// they must match public/brand/downloads/ exactly and never change.
+// File names are stable URLs: they must match public/brand/downloads/
+// exactly and never change. The build fails if one is missing or a file in
+// that folder isn't listed here.
 import { brandPageSchema } from '../src/schemas/brand';
 
 const approval = '[TK: Reed to approve]';
 
+/** The four versions most logos come in, with their file names. */
+const versions = (base: string, analog: string[], digital: string[]) => [
+  {
+    label: 'For light backgrounds',
+    ground: 'paper' as const,
+    files: analog.map((f) => `${base}-analog${f}`),
+  },
+  {
+    label: 'For dark backgrounds',
+    ground: 'navy' as const,
+    files: digital.map((f) => `${base}-digital${f}`),
+  },
+  {
+    label: 'Black, one colour',
+    ground: 'paper' as const,
+    files: analog.map((f) => `${base}-mono-black${f}`),
+  },
+  {
+    label: 'White, one colour',
+    ground: 'navy' as const,
+    files: digital.map((f) => `${base}-mono-white${f}`),
+  },
+];
+
 export const brandPage = brandPageSchema.parse({
   version: '2.1, December 12, 2026',
-  contents: 'On this page',
 
-  worlds: {
-    id: 'worlds',
-    heading: 'Two worlds',
+  logos: {
+    id: 'logos',
+    heading: 'Logos',
     approval,
     intro:
-      'Digital Intent stands between technology and the people who teach and learn with it. So the brand has two worlds, and everything we make lives in one of them. Pick the world first: it decides the colours, the emphasis and the feel.\n\nLime is the bridge between them. On paper it is a highlighter. On navy it is selected text.',
-    analog: {
-      name: 'Analog',
-      rows: [
-        ['Stands for', 'People, paper, the classroom, face to face'],
-        ['Ground', 'Beige paper'],
-        ['Text', 'Navy'],
-        ['Cursor', 'Pen red'],
-        ['Emphasis', 'Lime highlighter or red marker marks'],
-        ['Feels like', 'A marked-up handout, a staff-room poster'],
-      ],
-    },
-    digital: {
-      name: 'Digital',
-      rows: [
-        ['Stands for', 'Screens, systems, the technology itself'],
-        ['Ground', 'Navy'],
-        ['Text', 'Beige'],
-        ['Cursor', 'Lime'],
-        ['Emphasis', 'Selected text: a crisp lime block'],
-        ['Feels like', 'A terminal, a slide, an app screen'],
-      ],
-    },
-    note: 'The two worlds replace light and dark mode. Something is Analog or Digital because of what it is, not because of a setting.',
-  },
-
-  logo: {
-    id: 'logo',
-    heading: 'Logo',
-    approval,
-    intro:
-      'The logo is the name in lowercase, ending in a thin cursor. Every logo file is finished artwork: use it as it is.',
-    grounds: {
-      heading: 'Pick the file for the ground',
-      items: [
-        'On paper or any light ground, use a file ending in "-analog".',
-        'On navy or any dark ground, use a file ending in "-digital".',
-        'Never recolour a logo. If the colours look wrong, you have the wrong file.',
-        'The one-line wordmark is the main logo. Use the stacked wordmark in square spaces.',
-        'The icon is for avatars, app tiles and the browser tab. The navy icon is our main social media logo.',
-        'Use the BC lockup when a piece is about the province, such as a BC-wide campaign, stickers or a partner deck. The plain wordmark stays the default.',
-        'Use the one-colour (mono) files only where brand colours can’t be printed: black-and-white print, stamps, embroidery, engraving and signs. Black on light grounds, white on dark.',
-      ],
-    },
-    clearSpace: {
-      heading: 'Clear space',
-      text: 'Leave empty space around the logo equal to the height of the "d", on every side. Nothing else goes in that space.',
-      caption:
-        'The dashed line shows the clear space: one "d" height on every side.',
-    },
-    sizes: {
-      heading: 'Minimum sizes',
-      rows: [
-        ['Wordmark', '96px wide', '25mm wide'],
-        ['Full-name lockup', '200px wide', '45mm wide'],
-        ['Icon', '24px', 'Not set yet'],
-      ],
-    },
-    donts: {
-      heading: 'Please don’t',
-      items: [
-        'Thicken the cursor or change its colour.',
-        'Set the name in another typeface, or retype it.',
-        'Capitalise the name in the logo.',
-        'Lock the tagline to the logo.',
-        'Type "learning society" next to the wordmark. Ask for the full-name file instead.',
-        'Put the logo on a photo without a solid ground behind it.',
-        'Use a mono file where the colour version can print.',
-      ],
-    },
-  },
-
-  downloads: {
-    id: 'downloads',
-    heading: 'Downloads',
-    approval,
-    intro:
-      'Download any file directly. There is no sign-up. Each logo is shown on the ground it is made for. SVG files scale to any size; use them when you can. PNG files are for places that don’t take SVG. The number in a PNG’s name is its width in pixels.\n\nThese addresses will not change, so it is safe to link to them.',
-    signature: {
-      text: 'For an email signature, link to the 600px wordmark PNG and show it 300px wide, so it stays sharp on high-density screens. Use this address on a light email background:',
-      file: 'wordmark-analog-600.png',
-    },
-    groups: [
+      'Every logo here is free to download. Download gives you a PNG, which works almost anywhere. The arrow beside it has an SVG, which stays sharp at any size, and other PNG sizes.\n\nPick the one that looks right on your background.',
+    families: [
       {
-        title: 'Wordmark, Analog',
-        use: 'The main logo, on paper or light grounds.',
-        ground: 'analog',
-        preview: 'wordmark-analog.svg',
-        files: [
-          {
-            name: 'wordmark-analog.svg',
-            use: 'Any size, on screen or in print',
-          },
-          {
-            name: 'wordmark-analog-600.png',
-            use: 'Email signatures (shown at 300px)',
-          },
-          { name: 'wordmark-analog-1200.png', use: 'Documents and slides' },
-        ],
+        name: 'Wordmark',
+        note: 'Our main logo. It works almost everywhere.',
+        versions: versions(
+          'wordmark',
+          ['.svg', '-600.png', '-1200.png'],
+          ['.svg', '-600.png', '-1200.png'],
+        ),
       },
       {
-        title: 'Wordmark, Digital',
-        use: 'The main logo, on navy or dark grounds.',
-        ground: 'digital',
-        preview: 'wordmark-digital.svg',
-        files: [
-          {
-            name: 'wordmark-digital.svg',
-            use: 'Any size, on screen or in print',
-          },
-          {
-            name: 'wordmark-digital-600.png',
-            use: 'Email signatures on dark backgrounds',
-          },
-          { name: 'wordmark-digital-1200.png', use: 'Documents and slides' },
-        ],
+        name: 'Stacked wordmark',
+        note: 'For square and tall spaces, like posters and title slides.',
+        versions: versions(
+          'wordmark-stacked',
+          ['.svg', '-600.png', '-1200.png'],
+          ['.svg', '-600.png', '-1200.png'],
+        ),
       },
       {
-        title: 'Stacked wordmark, Analog',
-        use: 'Square spaces, on paper or light grounds.',
-        ground: 'analog',
-        preview: 'wordmark-stacked-analog.svg',
-        files: [
-          { name: 'wordmark-stacked-analog.svg', use: 'Any size' },
-          {
-            name: 'wordmark-stacked-analog-600.png',
-            use: 'Where SVG isn’t accepted',
-          },
-        ],
+        name: 'Icon',
+        note: 'For profile pictures, app tiles and other small spaces.',
+        versions: versions(
+          'icon',
+          ['.svg', '-192.png', '-512.png'],
+          ['.svg', '-192.png', '-512.png'],
+        ),
       },
       {
-        title: 'Stacked wordmark, Digital',
-        use: 'Square spaces, on navy or dark grounds.',
-        ground: 'digital',
-        preview: 'wordmark-stacked-digital.svg',
-        files: [
-          { name: 'wordmark-stacked-digital.svg', use: 'Any size' },
+        name: 'BC lockup',
+        note: 'Our name over the province, for anything about BC. Square, so it fits a round profile picture.',
+        versions: [
           {
-            name: 'wordmark-stacked-digital-600.png',
-            use: 'Where SVG isn’t accepted',
-          },
-        ],
-      },
-      {
-        title: 'Icon, Analog',
-        use: 'Avatars and app tiles in light settings. The icon has its own solid ground.',
-        ground: 'analog',
-        preview: 'icon-analog.svg',
-        files: [
-          { name: 'icon-analog.svg', use: 'Any size, 24px or larger' },
-          { name: 'icon-analog-192.png', use: 'Small avatars and tiles' },
-          { name: 'icon-analog-512.png', use: 'Large avatars and tiles' },
-        ],
-      },
-      {
-        title: 'Icon, Digital',
-        use: 'Our main social media logo, for avatars and app tiles. The icon has its own solid ground.',
-        ground: 'digital',
-        preview: 'icon-digital.svg',
-        files: [
-          { name: 'icon-digital.svg', use: 'Any size, 24px or larger' },
-          { name: 'icon-digital-192.png', use: 'Small avatars and tiles' },
-          {
-            name: 'icon-digital-512.png',
-            use: 'Social media profile pictures',
-          },
-        ],
-      },
-      {
-        title: 'BC lockup square, Analog',
-        use: 'The name over the province, on a solid paper square that survives a circular crop. For platforms that ask for a square image.',
-        ground: 'analog',
-        preview: 'bc-lockup-square-analog.svg',
-        files: [
-          { name: 'bc-lockup-square-analog.svg', use: 'Any size' },
-          {
-            name: 'bc-lockup-square-analog-1080.png',
-            use: 'Social media, 1080 × 1080',
-          },
-        ],
-      },
-      {
-        title: 'BC lockup square, Digital',
-        use: 'The name over the province, on a solid navy square that survives a circular crop. For platforms that ask for a square image.',
-        ground: 'digital',
-        preview: 'bc-lockup-square-digital.svg',
-        files: [
-          { name: 'bc-lockup-square-digital.svg', use: 'Any size' },
-          {
-            name: 'bc-lockup-square-digital-1080.png',
-            use: 'Social media, 1080 × 1080',
-          },
-        ],
-      },
-      {
-        title: 'Wordmark, mono black',
-        use: 'One colour, on light grounds: black-and-white print, stamps and signs.',
-        ground: 'analog',
-        preview: 'wordmark-mono-black.svg',
-        files: [
-          { name: 'wordmark-mono-black.svg', use: 'Any size, one ink' },
-          {
-            name: 'wordmark-mono-black-600.png',
-            use: 'Where SVG isn’t accepted',
+            label: 'For light backgrounds',
+            ground: 'paper',
+            files: [
+              'bc-lockup-square-analog.svg',
+              'bc-lockup-square-analog-1080.png',
+            ],
           },
           {
-            name: 'wordmark-mono-black-1200.png',
-            use: 'Black-and-white documents',
-          },
-        ],
-      },
-      {
-        title: 'Wordmark, mono white',
-        use: 'One colour, on dark grounds: engraving, embroidery and signs.',
-        ground: 'digital',
-        preview: 'wordmark-mono-white.svg',
-        files: [
-          { name: 'wordmark-mono-white.svg', use: 'Any size, one ink' },
-          {
-            name: 'wordmark-mono-white-600.png',
-            use: 'Where SVG isn’t accepted',
-          },
-          {
-            name: 'wordmark-mono-white-1200.png',
-            use: 'One-colour pieces on dark grounds',
+            label: 'For dark backgrounds',
+            ground: 'navy',
+            files: [
+              'bc-lockup-square-digital.svg',
+              'bc-lockup-square-digital-1080.png',
+            ],
           },
         ],
       },
     ],
-    elsewhere:
-      'Other versions, such as the full-name lockup for letterheads and funder documents, are in the team Drive. Ask Reed if you need one.',
+    more: 'Looking for something else, like the full-name logo for a letterhead? Ask us. The rest of our logo files are in the team Drive.',
   },
 
   colour: {
@@ -257,37 +104,28 @@ export const brandPage = brandPageSchema.parse({
     heading: 'Colour',
     approval,
     intro:
-      'Four brand colours. Navy and beige carry everything. Lime and red together cover only a small part of any piece.',
+      'Navy and beige do most of the work. Think of beige as paper and navy as a screen. Lime and red are accents, and a little goes a long way.\n\nNavy on beige and beige on navy are always easy to read. Lime disappears on beige, so there it only goes behind navy text, like a highlighter.',
     swatches: [
       {
         token: 'color-navy',
         name: 'Navy',
-        role: 'Digital ground, Analog text',
+        role: 'Text on beige, and our dark background',
       },
       {
         token: 'color-paper',
-        name: 'Paper beige',
-        role: 'Analog ground, Digital text',
+        name: 'Beige',
+        role: 'Our light background, and text on navy',
       },
       {
         token: 'color-lime',
         name: 'Lime',
-        role: 'The highlighter on paper; the cursor, labels and buttons on navy',
+        role: 'Highlights, and the cursor on navy',
       },
       {
         token: 'color-red',
-        name: 'Pen red',
-        role: 'The cursor, marker marks and small labels. Analog only',
+        name: 'Red',
+        role: 'The cursor and small marks on beige',
       },
-    ],
-    rulesHeading: 'Contrast rules',
-    rules: [
-      'Every piece of text needs a contrast of at least 4.5 to 1 with its ground, and every border at least 3 to 1. The pairings below already meet that.',
-      'Navy on beige and beige on navy are safe for any text.',
-      'Pen red can be text on the beige ground (4.6 to 1), so small labels may use it. On the darker beige of cards and panels it drops to 4.2 to 1: use it for marks only there.',
-      'Lime is never text or a line on paper (1.1 to 1). On paper, lime is only ever a fill behind navy text.',
-      'Red never goes on navy. No red is readable on both grounds, and red on navy vibrates.',
-      'A few extra shades exist for objects such as cards and keycaps. They are never a fifth brand colour.',
     ],
   },
 
@@ -295,48 +133,40 @@ export const brandPage = brandPageSchema.parse({
     id: 'type',
     heading: 'Type',
     approval,
-    intro:
-      'Four typefaces, each with one job. On the website and in documents, use Source Sans 3 in regular and bold only.\n\nAny text that names a Nation or a place in its own language uses Source Sans 3, whatever the piece. It renders names such as Secwépemc, Lək̓ʷəŋən and Sḵwx̱wú7mesh correctly. The other typefaces are missing characters these names need.',
-    families: [
-      ['Source Sans 3', 'All website text, documents and forms'],
-      [
-        'Source Code Pro',
-        'Intent lines, labels, code, and anything shown as typed',
-      ],
-      [
-        'Hanken Grotesk',
-        'The wordmark, and English-only headlines on posters, slides and social posts',
-      ],
-      [
-        'Chakra Petch and Martian Mono',
-        'Student print and social pieces (Valleyview): English headlines and labels only',
-      ],
+    intro: 'All our fonts are free, so anyone can use them.',
+    fonts: [
+      {
+        name: 'Source Sans 3',
+        use: 'Everything you read: the website, documents and forms.',
+        href: 'https://fonts.google.com/specimen/Source+Sans+3',
+        sample: 'sans',
+      },
+      {
+        name: 'Source Code Pro',
+        use: 'Labels, code and anything shown as typed.',
+        href: 'https://fonts.google.com/specimen/Source+Code+Pro',
+        sample: 'mono',
+      },
+      {
+        name: 'Hanken Grotesk',
+        use: 'Headlines on posters, slides and social posts. It’s also the font in our logo.',
+        href: 'https://fonts.google.com/specimen/Hanken+Grotesk',
+      },
+      {
+        name: 'Chakra Petch',
+        use: 'Headlines on student pieces, like the Valleyview Grant.',
+        href: 'https://fonts.google.com/specimen/Chakra+Petch',
+      },
+      {
+        name: 'Martian Mono',
+        use: 'Labels on student pieces.',
+        href: 'https://fonts.google.com/specimen/Martian+Mono',
+      },
     ],
-    canva: {
-      heading: 'In Canva',
-      intro:
-        'A free Canva account can’t upload fonts. Use the brand font where Canva has it, and the fallback where it doesn’t.',
-      rows: [
-        ['Hanken Grotesk', 'Yes, free', 'Headlines'],
-        [
-          'Source Sans 3',
-          'Search "Source Sans 3", or else "Source Sans Pro" (the same design, an earlier release)',
-          'Body text',
-        ],
-        ['Source Code Pro', 'Search "Source Code Pro"', 'Labels, intent lines'],
-        [
-          'Chakra Petch',
-          'Search "Chakra Petch"; if it’s missing, use Hanken Grotesk Bold',
-          'Student headlines',
-        ],
-        [
-          'Martian Mono',
-          'Likely missing; use Source Code Pro',
-          'Student labels',
-        ],
-      ],
-      note: 'We still need to confirm the "search" rows in Canva. If you check one, tell Reed.',
-    },
+    notes: [
+      'Naming a Nation or a place in its own language? Use Source Sans 3. The other fonts are missing some of the letters these names need.',
+      'In Canva, Hanken Grotesk is free. If Source Sans 3 isn’t there, Source Sans Pro is the same design.',
+    ],
   },
 
   emphasis: {
@@ -344,96 +174,57 @@ export const brandPage = brandPageSchema.parse({
     heading: 'Emphasis',
     approval,
     intro:
-      'Use emphasis with restraint: one kind per moment. A moment is one section of a web page, one slide, one post or one poster.',
-    rules: [
-      'Analog: use the lime highlighter or a red marker mark, never both in the same moment.',
-      'At most two marks per moment. Usually one.',
-      'Digital: selected text is the only emphasis, with the same limits.',
-      'The red cursor in the logo doesn’t count as emphasis. The lime province in the BC lockup does: a piece that uses it gets no other emphasis.',
-    ],
-    analogExample: 'Bring a question about the apps your class uses.',
-    analogMark: 'Bring a question',
-    digitalExample: 'Find out what this app collects.',
-    digitalMark: 'what this app collects',
-  },
-
-  tagline: {
-    id: 'tagline',
-    heading: 'Tagline',
-    approval,
-    intro: 'The words are fixed. The layout is free.',
-    rules: [
-      'Don’t shorten or reword it.',
-      'Where there is room, set it across the two worlds: the first sentence on paper, the second on navy, ending in the lime cursor.',
-      'In one world, set it as two lines in that world’s colours.',
-      'Don’t lock it to the logo.',
-    ],
-  },
-
-  words: {
-    id: 'words',
-    heading: 'Words',
-    approval,
-    intro: 'How we write, everywhere.',
-    rules: [
-      'Use plain language.',
-      'Explain every technical term or acronym the first time it appears. Use the real term; don’t dumb it down.',
-      'No marketing language, and no hype about technology in either direction.',
-      'Critique ideas, products and systems, never people.',
-      'Ask, don’t announce: "Bring a question" rather than "Discover the future of learning".',
-      'In running text the name is "Digital Intent", with capitals. Use "Digital Intent Learning Society" the first time in formal documents. The name is lowercase only in the logo.',
-      'Intent lines are lowercase and set in the mono typeface, like the example below.',
-    ],
-    intentLine: 'today’s intent: find out what this app collects',
-  },
-
-  imagery: {
-    id: 'imagery',
-    heading: 'Imagery',
-    approval,
-    intro: 'Real moments, never stock.',
-    rules: [
-      'No stock photos. Leave a labelled placeholder until there is an original photo.',
-      'Never publish a photo in which a student can be identified without signed consent from the student, and from a parent or guardian if the student is under 19.',
-      'Name students by first name only, if at all.',
-      'Show real moments: classrooms, workshops, people building things, and BC places.',
-      'Use a plain frame on either ground, with corners no rounder than the site’s cards. No colour overlays or duotones.',
-      'Captions may read like file details (place, date, dimensions), in the mono typeface.',
-      'We have no icon set. Prefer words. If an icon is unavoidable, use a thin line icon in the text colour.',
-    ],
-  },
-
-  making: {
-    id: 'making',
-    heading: 'Making things',
-    approval,
-    intro: 'For team members, volunteers and students making something new.',
-    steps: [
-      'Pick the world first. About people, classrooms or invitations: Analog. About the technology itself, or for students applying to build: Digital.',
-      'Pick the logo file for the ground. Never recolour it.',
-      'Let navy and beige do the work. One kind of emphasis, at most two marks.',
-      'Social posts: a short Hanken Grotesk headline, a question where it fits, and one idea per post.',
-      'Print: paper ground by default. For black-and-white printing, use the one-colour logo and drop the highlighter.',
-      'Slides: one world per slide. Analog for talking with people, Digital for showing how something works.',
-      'Unsure? Ask Reed before it goes out.',
-    ],
-    social: {
-      heading: 'Social sizes',
-      rows: [
-        ['Instagram', 'Feed post', '1080 × 1350'],
-        ['Instagram', 'Story', '1080 × 1920'],
-        ['LinkedIn', 'Square post', '1200 × 1200'],
-        ['LinkedIn', 'Landscape post', '1200 × 627'],
-      ],
+      'To make a phrase stand out, mark it. On beige it looks like a highlighter. On navy it looks like selected text. One or two marks is usually plenty.',
+    paper: {
+      text: 'Bring a question about the apps your class uses.',
+      mark: 'Bring a question',
+    },
+    screen: {
+      text: 'Find out what this app collects.',
+      mark: 'what this app collects',
     },
   },
 
-  change: {
-    id: 'change',
-    heading: 'Suggest a change',
+  objects: {
+    id: 'objects',
+    heading: 'Objects',
     approval,
     intro:
-      'The brand is a working guide, and the team improves it as we go. Anyone can suggest a change. Reed approves changes, and each one gets a new version number.',
-    how: '[TK: where to send a suggestion, for example an email address or a form outside this site]',
+      'We like to make things look like real objects from a classroom or a screen. Borrow these, change them, or make your own. A good one is something a teacher or a technologist would recognise right away.',
+    items: [
+      {
+        kind: 'index-card',
+        name: 'Index card',
+        where: 'The teacher route on Home',
+      },
+      {
+        kind: 'file-folder',
+        name: 'File folder',
+        where: 'Lessons on the Teachers page',
+      },
+      {
+        kind: 'keycap',
+        name: 'Keycaps',
+        where: 'The phone menu and buttons',
+      },
+      {
+        kind: 'window',
+        name: 'Window',
+        where: 'The Valleyview route on Home',
+      },
+    ],
+  },
+
+  share: {
+    id: 'share',
+    heading: 'Make something',
+    approval,
+    intro:
+      'This brand is meant to grow. If you make something new with it, or something doesn’t work, tell us. That’s how this page gets better.',
+    asks: [
+      'Skip stock photos. Real moments are better, even simple ones.',
+      'Only share a photo of a student with signed consent from them, and from a parent or guardian if they’re under 19.',
+    ],
+    contact: '[TK: where to send things, for example an email address]',
   },
 });
