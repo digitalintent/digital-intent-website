@@ -3,7 +3,7 @@
 // the footer review (Reed, November 26, 2026): on the left, "Next path"
 // continue the reader's path, with a short land acknowledgement below them
 // that links to the Indigenous outreach page (decision record 0007). On the
-// right, the organization, its starting regions, contact and links. A slim
+// right, the logo, email, social links and the footer links. A slim
 // bar holds the licence, with the photo and map credits behind a Credits
 // toggle (a native disclosure, so it works without JavaScript). The page
 // receipt comes in its own pull request (SPEC 8.2).
@@ -19,9 +19,6 @@ const currentPath = trim(Astro.url.pathname);
 const stops = site.nextPath
   .filter((stop) => trim(stop.href) !== currentPath)
   .slice(0, 2);
-const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
-  brand.regions,
-);
 ---
 
 <footer class="site-footer" data-theme="digital">
@@ -60,17 +57,26 @@ const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
 
       <div class="org">
         <div class="identity">
-          <img
-            class="logo"
-            src={brand.logo.bcLockupOnDark}
-            alt={brand.logo.alt}
-            width="1080"
-            height="1080"
-          />
+          {/*
+            Wider screens: the square BC lockup. Phones: the one-line
+            wordmark, flush with the text, since the lockup's clear space
+            pushes it in from the edge there. Only one file downloads.
+          */}
+          <picture class="logo">
+            <source
+              media="(width >= 40rem)"
+              srcset={brand.logo.bcLockupOnDark}
+              width="1080"
+              height="1080"
+            />
+            <img
+              src={brand.logo.onDark}
+              alt={brand.logo.alt}
+              width={brand.logo.width}
+              height={brand.logo.height}
+            />
+          </picture>
           <div class="contact">
-            <p class="muted">
-              {site.regionsIntro} {regions}.
-            </p>
             <p>
               <EmailLink />
             </p>
@@ -219,15 +225,32 @@ const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
     gap: var(--space-4) var(--space-5);
   }
 
-  /* The lockup's file is a navy square, the footer's own navy, with about one
-     "d" height of clear space beside the artwork and more above and below.
-     Trim only the extra above and below, so the clear space stays whole. */
+  /* Phones: the one-line wordmark. */
   .logo {
-    --logo-size: 11rem;
     flex: none;
-    inline-size: var(--logo-size);
-    block-size: var(--logo-size);
-    margin-block: calc(-0.09 * var(--logo-size));
+  }
+
+  .logo img {
+    display: block;
+    inline-size: 9rem;
+    block-size: auto;
+  }
+
+  /* Wider: the lockup's file is a navy square, the footer's own navy, with
+     about one "d" height of clear space beside the artwork and more above and
+     below. Trim only the extra above and below, so the clear space stays
+     whole. */
+  @media (width >= 40rem) {
+    .identity {
+      flex-wrap: nowrap;
+    }
+
+    .logo img {
+      --logo-size: 11rem;
+      inline-size: var(--logo-size);
+      block-size: var(--logo-size);
+      margin-block: calc(-0.09 * var(--logo-size));
+    }
   }
 
   .contact {
@@ -235,10 +258,6 @@ const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
     flex: 1 1 12rem;
     flex-direction: column;
     gap: var(--space-3);
-  }
-
-  .muted {
-    color: var(--color-text-muted);
   }
 
   .footer-nav {
@@ -344,10 +363,6 @@ const regions = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(
   }
 
   @media (width < 30rem) {
-    .logo {
-      --logo-size: 8.5rem;
-    }
-
     .next-path a {
       grid-template-columns: 1fr;
       gap: var(--space-1);
