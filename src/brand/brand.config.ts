@@ -46,6 +46,8 @@ export interface Brand {
     mark: string;
     /** BC lockup on its own navy square (the footer). Square, so it has no width or height here. */
     bcLockupOnDark: string;
+    /** Stacked wordmark for navy grounds (the footer on phones), 328 × 249. */
+    stackedOnDark: string;
     /** Logo files have their natural size here, for width and height attributes. */
     width: number;
     height: number;
@@ -95,6 +97,7 @@ export const brand = {
     onDark: '/brand/logo-on-dark.svg',
     mark: '/brand/logo-mark.svg',
     bcLockupOnDark: '/brand/downloads/bc-lockup-square-digital.svg',
+    stackedOnDark: '/brand/downloads/wordmark-stacked-digital.svg',
     width: 610,
     height: 155,
     alt: name,

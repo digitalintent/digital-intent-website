@@ -3,7 +3,8 @@
 // the footer review (Reed, November 26, 2026): on the left, "Next path"
 // continue the reader's path, with a short land acknowledgement below them
 // that links to the Indigenous outreach page (decision record 0007). On the
-// right, the logo, email, social links and the footer links. A slim
+// right, the logo, email, social links and the footer links. Phones stack
+// them as Next path, logo and contact, footer links, acknowledgement. A slim
 // bar holds the licence, with the photo and map credits behind a Credits
 // toggle (a native disclosure, so it works without JavaScript). The page
 // receipt comes in its own pull request (SPEC 8.2).
@@ -23,82 +24,83 @@ const stops = site.nextPath
 
 <footer class="site-footer" data-theme="digital">
   <div class="container">
+    {/*
+      Source order is the phone order: Next path, who we are, the footer
+      links, then the acknowledgement. Wide screens place them in two columns
+      with grid areas (Next path and the acknowledgement on the left).
+    */}
     <div class="main">
-      <div class="journey">
-        {stops.length > 0 && (
-          <section class="next-path" aria-labelledby="next-path-heading">
-            <h2 id="next-path-heading">Next path</h2>
-            <ul>
-              {stops.map((stop) => (
-                <li>
-                  <a href={stop.href}>
-                    <span class="stop-path">{trim(stop.href)}</span>
-                    <span>
-                      <span class="stop-name">{stop.label}</span>
-                      <span class="stop-text">{stop.description}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        <div class="acknowledgement">
-          <BcOutline width={64} />
-          <p>
-            {site.acknowledgement.text}{' '}
-            <a href={site.acknowledgement.link.href}>
-              {site.acknowledgement.link.label}
-            </a>
-          </p>
-        </div>
-      </div>
-
-      <div class="org">
-        <div class="identity">
-          {/*
-            Wider screens: the square BC lockup. Phones: the one-line
-            wordmark, flush with the text, since the lockup's clear space
-            pushes it in from the edge there. Only one file downloads.
-          */}
-          <picture class="logo">
-            <source
-              media="(width >= 40rem)"
-              srcset={brand.logo.bcLockupOnDark}
-              width="1080"
-              height="1080"
-            />
-            <img
-              src={brand.logo.onDark}
-              alt={brand.logo.alt}
-              width={brand.logo.width}
-              height={brand.logo.height}
-            />
-          </picture>
-          <div class="contact">
-            <p>
-              <EmailLink />
-            </p>
-            <SocialLinks />
-          </div>
-        </div>
-        <nav class="footer-nav" aria-label="Footer">
+      {stops.length > 0 && (
+        <section class="next-path" aria-labelledby="next-path-heading">
+          <h2 id="next-path-heading">Next path</h2>
           <ul>
-            {site.footerNav.map((item) => (
+            {stops.map((stop) => (
               <li>
-                <a
-                  href={item.href}
-                  aria-current={
-                    trim(item.href) === currentPath ? 'page' : undefined
-                  }
-                >
-                  {item.label}
+                <a href={stop.href}>
+                  <span class="stop-path">{trim(stop.href)}</span>
+                  <span>
+                    <span class="stop-name">{stop.label}</span>
+                    <span class="stop-text">{stop.description}</span>
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
-        </nav>
+        </section>
+      )}
+
+      <div class="identity">
+        {/*
+          Wider screens: the square BC lockup. Phones: the stacked wordmark,
+          with the email and social links beside it. Only one file downloads.
+        */}
+        <picture class="logo">
+          <source
+            media="(width >= 40rem)"
+            srcset={brand.logo.bcLockupOnDark}
+            width="1080"
+            height="1080"
+          />
+          <img
+            src={brand.logo.stackedOnDark}
+            alt={brand.logo.alt}
+            width="328"
+            height="249"
+          />
+        </picture>
+        <div class="contact">
+          <p>
+            <EmailLink />
+          </p>
+          <SocialLinks />
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          {site.footerNav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={
+                  trim(item.href) === currentPath ? 'page' : undefined
+                }
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="acknowledgement">
+        <BcOutline width={64} />
+        <p>
+          {site.acknowledgement.text}{' '}
+          <a href={site.acknowledgement.link.href}>
+            {site.acknowledgement.link.label}
+          </a>
+        </p>
       </div>
     </div>
 
@@ -204,35 +206,27 @@ const stops = site.nextPath
     text-underline-offset: 0.2em;
   }
 
-  .org {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-4);
-  }
-
-  .org p {
+  .identity p {
     margin: 0;
     max-inline-size: 40ch;
     font-size: var(--text-code);
   }
 
-  /* The lockup beside the contact details; they stack on narrow screens. */
+  /* The logo with the email and social links beside it. */
   .identity {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-4) var(--space-5);
+    gap: var(--space-5);
   }
 
-  /* Phones: the one-line wordmark. */
+  /* Phones: the stacked wordmark. */
   .logo {
     flex: none;
   }
 
   .logo img {
     display: block;
-    inline-size: 9rem;
+    inline-size: 6.5rem;
     block-size: auto;
   }
 
@@ -241,10 +235,6 @@ const stops = site.nextPath
      below. Trim only the extra above and below, so the clear space stays
      whole. */
   @media (width >= 40rem) {
-    .identity {
-      flex-wrap: nowrap;
-    }
-
     .logo img {
       --logo-size: 11rem;
       inline-size: var(--logo-size);
@@ -255,9 +245,11 @@ const stops = site.nextPath
 
   .contact {
     display: flex;
-    flex: 1 1 12rem;
+    flex: 1 1 auto;
     flex-direction: column;
     gap: var(--space-3);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   .footer-nav {
@@ -355,10 +347,34 @@ const stops = site.nextPath
     white-space: nowrap;
   }
 
+  /* Two columns: Next path then the acknowledgement on the left; who we
+     are then the footer links on the right. */
   @media (width >= 64rem) {
     .main {
+      grid-template-areas:
+        'next identity'
+        'next nav'
+        'ack nav';
       grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-      gap: var(--space-8);
+      grid-template-rows: auto auto 1fr;
+      gap: var(--space-4) var(--space-8);
+    }
+
+    .next-path {
+      grid-area: next;
+    }
+
+    .identity {
+      grid-area: identity;
+    }
+
+    .footer-nav {
+      grid-area: nav;
+    }
+
+    .acknowledgement {
+      grid-area: ack;
+      align-self: start;
     }
   }
 
