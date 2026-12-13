@@ -61,8 +61,12 @@ const font = z.strictObject({
 
 /** A recognisable object from the brand, drawn small on the page. */
 const brandObject = z.strictObject({
-  kind: z.enum(['index-card', 'file-folder', 'keycap', 'window']),
+  kind: z.enum(['library-card', 'window', 'index-card', 'keycaps']),
   name: z.string().min(1),
+  /** Analog (paper) or Digital (screen). */
+  world: z.enum(['Analog', 'Digital']),
+  /** The ground it sits on in the site, and on the brand page. */
+  ground: z.enum(['paper', 'navy']),
   where: z.string().min(1),
 });
 
@@ -72,6 +76,15 @@ export const brandPageSchema = z.strictObject({
 
   logos: z.strictObject({
     ...section,
+    /** Short questions and answers about the file formats, shown as a FAQ. */
+    formats: z
+      .array(
+        z.strictObject({
+          question: z.string().min(1),
+          answer: z.string().min(1),
+        }),
+      )
+      .min(1),
     families: z.array(logoFamily).min(1),
     /** Where the other logo files are. */
     more: z.string().min(1),
@@ -88,20 +101,36 @@ export const brandPageSchema = z.strictObject({
         }),
       )
       .length(4),
+    /** How the colours are used, in plain words. Shown as a list. */
+    rules: z.array(z.string().min(1)).min(1),
   }),
 
   type: z.strictObject({
     ...section,
     fonts: z.array(font).min(1),
-    /** A short note under the fonts, e.g. Canva or place names. */
-    notes: z.array(z.string().min(1)),
   }),
 
   emphasis: z.strictObject({
     ...section,
-    /** An example line and the phrase in it that is marked. */
-    paper: z.strictObject({ text: z.string(), mark: z.string() }),
-    screen: z.strictObject({ text: z.string(), mark: z.string() }),
+    /** How emphasis is used, in plain words. Shown as a list. */
+    rules: z.array(z.string().min(1)).min(1),
+    /** Example lines. Each marked phrase must appear in its text. */
+    highlighter: z.strictObject({
+      label: z.string().min(1),
+      text: z.string().min(1),
+      mark: z.string().min(1),
+    }),
+    pen: z.strictObject({
+      label: z.string().min(1),
+      text: z.string().min(1),
+      circle: z.string().min(1),
+      underline: z.string().min(1),
+    }),
+    selected: z.strictObject({
+      label: z.string().min(1),
+      text: z.string().min(1),
+      mark: z.string().min(1),
+    }),
   }),
 
   objects: z.strictObject({
@@ -109,12 +138,12 @@ export const brandPageSchema = z.strictObject({
     items: z.array(brandObject).min(1),
   }),
 
-  share: z.strictObject({
+  imagery: z.strictObject({
     ...section,
-    /** The few things we do ask. */
-    asks: z.array(z.string().min(1)).min(1),
-    /** Where to send things: a [TK] until it is decided. */
-    contact: z.string().min(1),
+    /** How we choose images, in plain words. Shown as a list. */
+    rules: z.array(z.string().min(1)).min(1),
+    /** The label of one of Home's photos, shown as an example. */
+    photo: z.string().min(1),
   }),
 });
 

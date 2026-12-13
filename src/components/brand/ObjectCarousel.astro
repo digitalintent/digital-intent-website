@@ -1,0 +1,452 @@
+---
+// Objects on the brand page: the real pieces built for the site, one at a
+// time, as examples of the brand's motifs. Each slide shows the component
+// itself, with the same content it has on Home, so the example can't drift
+// from the real thing. Each sits on the ground it sits on in the site: the
+// Valleyview window is a navy object on paper, as on Home; the keycaps live
+// on the navy phone menu.
+//
+// Without JavaScript the slides are a row you can scroll or swipe, with
+// snap points. With it, the slides stack in one place and cross-fade
+// (opacity only): arrow buttons step through them and loop around, one dot
+// per slide shows where you are (and jumps to that slide), the Left and Right
+// arrow keys work while focus is on the controls, and hidden slides are inert
+// so keyboard focus stays on the one you can see. Nothing changes by itself.
+// Under reduced motion the change is instant.
+import { home } from '../../../content/home';
+import { site } from '../../../content/site';
+import type { BrandPage } from '../../schemas/brand';
+import IndexCard from '../home/IndexCard.astro';
+import LibraryCard from '../home/LibraryCard.astro';
+import ValleyviewWindow from '../home/ValleyviewWindow.astro';
+
+interface Props {
+  items: BrandPage['objects']['items'];
+  /** Names the carousel for screen readers, e.g. "Objects". */
+  label: string;
+}
+
+const { items, label } = Astro.props;
+// A few of the phone menu's page keys, with their real names and paths.
+const keys = site.primaryNav.slice(0, 2);
+const trim = (href: string) => href.replace(/\/$/, '') || '/';
+---
+
+<div
+  class="carousel"
+  data-carousel
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={label}
+>
+  <ul class="track" data-carousel-track>
+    {items.map((item, i) => (
+      <li
+        class="slide"
+        data-carousel-slide
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${items.length}: ${item.name}`}
+      >
+        <div
+          class:list={['stage', item.kind]}
+          data-theme={item.ground === 'navy' ? 'digital' : undefined}
+        >
+          {item.kind === 'library-card' && (
+            <LibraryCard card={home.sections.library.card} />
+          )}
+          {item.kind === 'window' && (
+            <ValleyviewWindow card={home.hero.valleyview} />
+          )}
+          {item.kind === 'index-card' && (
+            <IndexCard card={home.hero.teachers} />
+          )}
+          {item.kind === 'keycaps' && (
+            <div class="keys" aria-hidden="true">
+              <span class="key">index</span>
+              <span class="page-keys">
+                {keys.map((key, k) => (
+                  <span class:list={['page-key', { pressed: k === 0 }]}>
+                    <span class="page-name">{key.label}</span>
+                    <span class="page-path">{trim(key.href)}</span>
+                  </span>
+                ))}
+              </span>
+            </div>
+          )}
+        </div>
+        <p class="caption">
+          <span class="name">{item.name}</span>{' '}
+          <span class="world">{item.world}</span>
+          <span class="where">{item.where}</span>
+        </p>
+      </li>
+    ))}
+  </ul>
+  <div class="controls" data-carousel-controls hidden>
+    <button
+      type="button"
+      class="arrow"
+      data-carousel-step="-1"
+      aria-label="Previous example"
+    >
+      <span aria-hidden="true">←</span>
+    </button>
+    <span class="dots">
+      {items.map((item, i) => (
+        <button
+          type="button"
+          class="dot"
+          data-carousel-dot={i}
+          aria-label={`Show ${item.name}`}
+        >
+          <span aria-hidden="true" />
+        </button>
+      ))}
+    </span>
+    <button
+      type="button"
+      class="arrow"
+      data-carousel-step="1"
+      aria-label="Next example"
+    >
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
+  <p class="visually-hidden" data-carousel-status aria-live="polite"></p>
+</div>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>('[data-carousel]')
+    .forEach((carousel) => {
+      const controls = carousel.querySelector<HTMLElement>(
+        '[data-carousel-controls]',
+      );
+      const status = carousel.querySelector<HTMLElement>(
+        '[data-carousel-status]',
+      );
+      const slides = Array.from(
+        carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]'),
+      );
+      const dots = Array.from(
+        carousel.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'),
+      );
+      if (!controls || !status || slides.length === 0) return;
+
+      let current = 0;
+      const show = (index: number, announce: boolean) => {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('current', i === current);
+          slide.inert = i !== current;
+        });
+        dots.forEach((dot, i) => {
+          if (i === current) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+        if (announce) {
+          status.textContent =
+            slides[current]?.getAttribute('aria-label') ?? '';
+        }
+      };
+
+      controls
+        .querySelectorAll<HTMLButtonElement>('[data-carousel-step]')
+        .forEach((b) => {
+          b.addEventListener('click', () =>
+            show(current + Number(b.dataset.carouselStep), true),
+          );
+        });
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () =>
+          show(Number(dot.dataset.carouselDot), true),
+        );
+      });
+      controls.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') show(current - 1, true);
+        else if (event.key === 'ArrowRight') show(current + 1, true);
+        else return;
+        event.preventDefault();
+      });
+
+      carousel.classList.add('enhanced');
+      controls.hidden = false;
+      show(0, false);
+    });
+</script>
+
+<style>
+  .carousel {
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    max-inline-size: 34rem;
+  }
+
+  .track {
+    display: grid;
+    grid-auto-columns: 100%;
+    grid-auto-flow: column;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    list-style: none;
+  }
+
+  /* With JavaScript: the slides stack in one cell and cross-fade. */
+  .enhanced .track {
+    grid-auto-flow: row;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .enhanced .slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration-slow) var(--ease-standard),
+      visibility 0s linear var(--duration-slow);
+  }
+
+  .enhanced .slide.current {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--duration-slow) var(--ease-standard);
+  }
+
+  .slide {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    min-inline-size: 0;
+    scroll-snap-align: start;
+  }
+
+  /* The ground the object sits on: paper, or navy for the keycaps. */
+  .stage {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    block-size: 15rem;
+    padding: var(--space-4);
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    print-color-adjust: exact;
+  }
+
+  .stage > :global(*) {
+    inline-size: 100%;
+  }
+
+  /* Shown smaller than on Home, so each one fits the stage. The library card
+     scales to its width; the others are scaled down whole. */
+  .stage.library-card > :global(*) {
+    max-inline-size: 16.5rem;
+  }
+
+  .stage.window > :global(*) {
+    max-inline-size: 24rem;
+    zoom: 0.8;
+  }
+
+  .stage.index-card > :global(*) {
+    max-inline-size: 23rem;
+    zoom: 0.8;
+  }
+
+  .stage.keycaps > :global(*) {
+    zoom: 0.8;
+  }
+
+  .caption {
+    margin: 0;
+  }
+
+  .name {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .world {
+    margin-inline-start: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .world,
+  .where {
+    color: var(--color-text-muted);
+  }
+
+  .where {
+    display: block;
+    font-size: var(--text-sm);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .controls[hidden] {
+    display: none;
+  }
+
+  /* Wide enough: the buttons sit bottom left, the caption bottom right. */
+  @container (width >= 28rem) {
+    .enhanced .controls {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: 0;
+    }
+
+    .enhanced .caption {
+      padding-inline-start: 13rem;
+      min-block-size: 2.5rem;
+      text-align: end;
+    }
+  }
+
+  .arrow {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border: var(--border-width) solid var(--color-text);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .arrow:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .dots {
+    display: flex;
+  }
+
+  /* Each dot is a 24px target (WCAG 2.5.8) around a small circle. */
+  .dot {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .dot span {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border: var(--border-width) solid var(--color-text);
+    border-radius: 50%;
+  }
+
+  .dot[aria-current] span,
+  .dot:hover span {
+    background: var(--color-text);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Keycaps, as in the phone menu (SiteHeader). Shown still: decoration. */
+  .keys {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    max-inline-size: 20rem;
+  }
+
+  .key {
+    padding: 0.375rem var(--space-3);
+    border: var(--border-width) solid var(--color-key-edge);
+    border-block-start-color: var(--color-key-edge-top);
+    border-block-end: 3px solid var(--color-key-lip);
+    border-radius: 6px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  .page-keys {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    inline-size: 100%;
+  }
+
+  .page-key {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-key-edge);
+    border-block-start-color: var(--color-key-edge-top);
+    border-block-end: 4px solid var(--color-key-lip);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  /* A pressed key sinks to the ground, like the current page in the menu. */
+  .page-key.pressed {
+    border-block-end-width: var(--border-width);
+    margin-block-start: 3px;
+    background: var(--color-bg);
+    box-shadow: inset 0 2px 0 var(--color-key-lip);
+  }
+
+  .page-name {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-tight);
+  }
+
+  .page-path {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .page-key.pressed .page-path {
+    color: var(--color-signal);
+  }
+
+  @media print {
+    .track {
+      grid-auto-flow: row;
+      overflow: visible;
+    }
+
+    .slide {
+      break-inside: avoid;
+    }
+
+    .controls {
+      display: none;
+    }
+  }
+</style>
