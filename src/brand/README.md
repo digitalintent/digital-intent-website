@@ -140,16 +140,20 @@ Animate `transform` and `opacity` only. Under `prefers-reduced-motion: reduce`, 
 
 The public logo set from the design system, served at `https://digitalintent.ca/brand/downloads/<file>` and listed on the `/brand` page. Email signatures hotlink the PNGs, so **these file names must never change**. To update a logo, replace the file under the same name. To retire one, keep serving it. New files get new names.
 
-| Files                                                                   | Use                                                            |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------- |
-| `wordmark-analog.svg`, `-600.png`, `-1200.png`                          | Primary logo on paper or light grounds                         |
-| `wordmark-digital.svg`, `-600.png`, `-1200.png`                         | Primary logo on navy or dark grounds                           |
-| `wordmark-stacked-analog.svg`, `-digital.svg`, and their `-600.png`     | Square spaces                                                  |
-| `icon-analog.svg`, `icon-digital.svg`, and their `-192.png`, `-512.png` | Avatars, favicon, app tiles. `icon-digital` is the social logo |
-| `bc-lockup-square-analog.svg`, `-digital.svg`, and their `-1080.png`    | BC lockup on a solid square, safe for circular crops           |
-| `wordmark-mono-black.svg`, `-white.svg`, `-600.png`, `-1200.png`        | One-colour print, stamps, signage                              |
+| Files                                                                            | Use                                                            |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `wordmark-analog.svg`, `-600.png`, `-1200.png`                                   | Primary logo on paper or light grounds                         |
+| `wordmark-digital.svg`, `-600.png`, `-1200.png`                                  | Primary logo on navy or dark grounds                           |
+| `wordmark-stacked-analog.svg`, `-digital.svg`, and their `-600.png`, `-1200.png` | Square and tall spaces                                         |
+| `icon-analog.svg`, `icon-digital.svg`, and their `-192.png`, `-512.png`          | Avatars, favicon, app tiles. `icon-digital` is the social logo |
+| `bc-lockup-square-analog.svg`, `-digital.svg`, and their `-1080.png`             | BC lockup on a solid square, safe for circular crops           |
+| `wordmark-mono-black.svg`, `-white.svg`, `-600.png`, `-1200.png`                 | One colour: print, stamps, signage                             |
+| `wordmark-stacked-mono-black.svg`, `-white.svg`, `-600.png`, `-1200.png`         | Stacked, one colour                                            |
+| `icon-mono-black.svg`, `-white.svg`, `-192.png`, `-512.png`                      | Icon, one colour: the letters are cut out of the square        |
 
-The number in a PNG's name is its width in pixels. The 600px wordmarks are for email signatures (shown at 300px). Wordmark PNGs have transparent grounds; icons and squares have solid grounds. Never recolour a file: pick the one for the ground. Every other logo file (full-name lockups, BC lockup rectangles, other mono versions) stays in the team Drive.
+The number in a PNG's name is its width in pixels. Wordmark PNGs have transparent grounds; icons and squares have solid grounds. On the `/brand` page, Download gives the largest PNG and a menu lists the rest. Every other logo file (full-name lockups, BC lockup rectangles, BC-as-cursor) stays in the team Drive.
+
+The stacked wordmark's `-1200.png` files and the mono stacked and icon files were made in this repo from the colour files (one ink; the icon's letters cut out with a path difference) because the design system's own exports weren't to hand. If the design system's files differ, replace these under the same names.
 
 ## Fonts
 
