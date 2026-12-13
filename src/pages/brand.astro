@@ -1,82 +1,61 @@
 ---
-// Brand guide (/brand): the Digital Intent design system (v2.1) in plain
-// language for team members, volunteers and partners, with the public logo
-// downloads. Analog world throughout (design system: "Brand page: Analog,
-// with Digital examples shown as objects"): every Digital example is a navy
-// panel or window on the paper page, never a switch of the whole page.
+// Brand guide (/brand): Digital Intent's logos, colours and fonts for people
+// who aren't designers: directors, partners, volunteers, anyone after a logo.
+// A short, friendly version of the design system (v2.1), not a rulebook.
+// Analog page; Digital examples are objects on the paper (design system:
+// "Brand page: Analog, with Digital examples shown as objects").
 //
-// Linked from the footer, not the main navigation. No JavaScript. Prints
-// cleanly to PDF: no header, footer or transect, and each section starts a
-// new page. Copy is in content/brand.ts and needs Reed's approval (AGENTS.md).
+// Each section has its heading on the left and its content on the right on
+// wide screens. Linked from the footer, not the main navigation. No
+// JavaScript: the download menus are native disclosures. Prints to a short
+// PDF with no header, footer or transect. Copy is in content/brand.ts and
+// needs Reed's approval (AGENTS.md).
 import { render } from 'astro:content';
 import { brandPage } from '../../content/brand';
-import { brand } from '../brand/brand.config';
-import DownloadList from '../components/brand/DownloadList.astro';
+import LogoTile from '../components/brand/LogoTile.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import {
-  checkAllListed,
-  describeDownload,
-  downloadsPath,
-  tokenHex,
-} from '../lib/brand-page';
+import { checkAllListed, describeDownload, tokenHex } from '../lib/brand-page';
 import { getPage } from '../lib/pages';
 import { isPlaceholder } from '../lib/placeholder';
 
 const page = await getPage('brand');
 const { Content } = await render(page);
 
-const {
-  worlds,
-  logo,
-  downloads,
-  colour,
-  type,
-  emphasis,
-  tagline,
-  words,
-  imagery,
-  making,
-  change,
-} = brandPage;
+const { logos, colour, type, emphasis, objects, share } = brandPage;
+const sections = [logos, colour, type, emphasis, objects, share];
 
-const sections = [
-  worlds,
-  logo,
-  downloads,
-  colour,
-  type,
-  emphasis,
-  tagline,
-  words,
-  imagery,
-  making,
-  change,
-];
-
-checkAllListed(downloads.groups.flatMap((g) => g.files.map((f) => f.name)));
-const signature = describeDownload(downloads.signature.file);
-const signatureUrl = new URL(signature.href, Astro.site).href;
+const families = logos.families.map((family) => ({
+  ...family,
+  versions: family.versions.map((v) => ({
+    ...v,
+    files: v.files.map(describeDownload),
+  })),
+}));
+checkAllListed(
+  logos.families.flatMap((f) => f.versions.flatMap((v) => v.files)),
+);
 
 const swatches = colour.swatches.map((s) => ({ ...s, hex: tokenHex(s.token) }));
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/);
 
-// Split a line around a phrase, for the emphasis examples.
+// Split a line around the phrase that is marked, for the emphasis examples.
 const parts = (text: string, phrase: string) => {
   const at = text.indexOf(phrase);
-  return {
-    before: text.slice(0, at),
-    mark: phrase,
-    after: text.slice(at + phrase.length),
-  };
+  return [text.slice(0, at), phrase, text.slice(at + phrase.length)];
 };
-const analogEx = parts(emphasis.analogExample, emphasis.analogMark);
-const digitalEx = parts(emphasis.digitalExample, emphasis.digitalMark);
-
-// The tagline across both worlds: first sentence on paper, second on navy.
-const splitAt = brand.tagline.indexOf('. ') + 1;
-const taglineAnalog = brand.tagline.slice(0, splitAt);
-const taglineDigital = brand.tagline.slice(splitAt).trim();
+const [paperBefore, paperMark, paperAfter] = parts(
+  emphasis.paper.text,
+  emphasis.paper.mark,
+);
+const [screenBefore, screenMark, screenAfter] = parts(
+  emphasis.screen.text,
+  emphasis.screen.mark,
+);
+const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
+  /^https?:\/\//,
+  '',
+);
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description}>
@@ -86,383 +65,188 @@ const taglineDigital = brand.tagline.slice(splitAt).trim();
       <div class="lede">
         <Content />
       </div>
-      <p class="version">design system v{brandPage.version}</p>
-      <nav class="contents" aria-labelledby="contents-heading">
-        <h2 id="contents-heading">{brandPage.contents}</h2>
-        <ol>
+      <nav class="jump" aria-label="On this page">
+        <ul>
           {sections.map((s) => (
             <li>
               <a href={`#${s.id}`}>{s.heading}</a>
             </li>
           ))}
-        </ol>
+        </ul>
       </nav>
+      <p class="print-only">Logo files: {downloadsUrl}</p>
     </header>
 
-    {/* Two worlds */}
-    <section class="part" id={worlds.id} aria-labelledby={`${worlds.id}-h`}>
-      <h2 id={`${worlds.id}-h`}>{worlds.heading}</h2>
-      {worlds.approval && <p class="tk">{worlds.approval}</p>}
-      <div class="text">
-        {paragraphs(worlds.intro).map((p) => (
+    <section class="part" id={logos.id} aria-labelledby={`${logos.id}-h`}>
+      <div class="side">
+        <h2 id={`${logos.id}-h`}>{logos.heading}</h2>
+        {logos.approval && <p class="tk">{logos.approval}</p>}
+        {paragraphs(logos.intro).map((p) => (
           <p>{p}</p>
         ))}
       </div>
-      <div class="pair">
-        <div class="card">
-          <h3>{worlds.analog.name}</h3>
-          <dl>
-            {worlds.analog.rows.map(([term, value]) => (
-              <div>
-                <dt>{term}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div class="window" data-theme="digital">
-          <p class="window-bar" aria-hidden="true">
-            digital
-          </p>
-          <div class="window-body">
-            <h3>{worlds.digital.name}</h3>
-            <dl>
-              {worlds.digital.rows.map(([term, value]) => (
-                <div>
-                  <dt>{term}</dt>
-                  <dd>{value}</dd>
-                </div>
+      <div class="body">
+        {families.map((family) => (
+          <div class="family">
+            <h3>{family.name}</h3>
+            <p class="note">{family.note}</p>
+            <div class="tiles">
+              {family.versions.map((v) => (
+                <LogoTile
+                  family={family.name}
+                  label={v.label}
+                  ground={v.ground}
+                  files={v.files}
+                />
               ))}
-            </dl>
-          </div>
-        </div>
-      </div>
-      <p class="text">{worlds.note}</p>
-    </section>
-
-    {/* Logo */}
-    <section class="part" id={logo.id} aria-labelledby={`${logo.id}-h`}>
-      <h2 id={`${logo.id}-h`}>{logo.heading}</h2>
-      {logo.approval && <p class="tk">{logo.approval}</p>}
-      <div class="text">
-        {paragraphs(logo.intro).map((p) => (
-          <p>{p}</p>
-        ))}
-      </div>
-      <div class="columns">
-        <div>
-          <h3>{logo.grounds.heading}</h3>
-          <ul class="rules">
-            {logo.grounds.items.map((i) => (
-              <li>{i}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3>{logo.clearSpace.heading}</h3>
-          <p>{logo.clearSpace.text}</p>
-          <figure class="clear-space">
-            {/* Wordmark ink runs x 33.5 to 580, y 30 to 125; the "d" is
-                about 71 units tall, so clear space is 71 units out. */}
-            <svg viewBox="-45 -48 704 252" role="img" aria-label={brand.name}>
-              <rect
-                class="zone"
-                x="-37.2"
-                y="-40.7"
-                width="687.9"
-                height="236.4"
-              />
-              <image
-                href={brand.logo.full}
-                x="0"
-                y="0"
-                width={brand.logo.width}
-                height={brand.logo.height}
-              />
-            </svg>
-            <figcaption>{logo.clearSpace.caption}</figcaption>
-          </figure>
-          <h3>{logo.sizes.heading}</h3>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">
-                  <span class="visually-hidden">Logo</span>
-                </th>
-                <th scope="col">On screen</th>
-                <th scope="col">In print</th>
-              </tr>
-            </thead>
-            <tbody>
-              {logo.sizes.rows.map(([what, screen, print]) => (
-                <tr>
-                  <th scope="row">{what}</th>
-                  <td>{screen}</td>
-                  <td>{print}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <h3>{logo.donts.heading}</h3>
-      <ul class="rules donts">
-        {logo.donts.items.map((i) => (
-          <li>{i}</li>
-        ))}
-      </ul>
-    </section>
-
-    {/* Downloads */}
-    <section
-      class="part"
-      id={downloads.id}
-      aria-labelledby={`${downloads.id}-h`}
-    >
-      <h2 id={`${downloads.id}-h`}>{downloads.heading}</h2>
-      {downloads.approval && <p class="tk">{downloads.approval}</p>}
-      <div class="text">
-        {paragraphs(downloads.intro).map((p) => (
-          <p>{p}</p>
-        ))}
-      </div>
-      <div class="signature">
-        <p>{downloads.signature.text}</p>
-        <code>{signatureUrl}</code>
-      </div>
-      <ul class="groups">
-        {downloads.groups.map((group) => (
-          <li class="group">
-            <div
-              class:list={['preview', group.ground]}
-              data-theme={group.ground}
-            >
-              <img src={`${downloadsPath}${group.preview}`} alt="" />
             </div>
-            <h3>{group.title}</h3>
-            <p class="group-use">{group.use}</p>
-            <DownloadList files={group.files} label={group.title} />
-          </li>
+          </div>
         ))}
-      </ul>
-      <p class="text muted">{downloads.elsewhere}</p>
+        <p class="note">{logos.more}</p>
+      </div>
     </section>
 
-    {/* Colour */}
     <section class="part" id={colour.id} aria-labelledby={`${colour.id}-h`}>
-      <h2 id={`${colour.id}-h`}>{colour.heading}</h2>
-      {colour.approval && <p class="tk">{colour.approval}</p>}
-      <div class="text">
+      <div class="side">
+        <h2 id={`${colour.id}-h`}>{colour.heading}</h2>
+        {colour.approval && <p class="tk">{colour.approval}</p>}
         {paragraphs(colour.intro).map((p) => (
           <p>{p}</p>
         ))}
       </div>
-      <ul class="swatches">
+      <ul class="body swatches">
         {swatches.map((s) => (
           <li>
             <span class="chip" style={`background: var(--${s.token})`} />
             <span class="swatch-name">{s.name}</span>
             <span class="code">{s.hex}</span>
-            <span class="code">{s.token}</span>
             <span class="role">{s.role}</span>
           </li>
         ))}
       </ul>
-      <h3>{colour.rulesHeading}</h3>
-      <ul class="rules">
-        {colour.rules.map((r) => (
-          <li>{r}</li>
-        ))}
-      </ul>
     </section>
 
-    {/* Type */}
     <section class="part" id={type.id} aria-labelledby={`${type.id}-h`}>
-      <h2 id={`${type.id}-h`}>{type.heading}</h2>
-      {type.approval && <p class="tk">{type.approval}</p>}
-      <div class="text">
+      <div class="side">
+        <h2 id={`${type.id}-h`}>{type.heading}</h2>
+        {type.approval && <p class="tk">{type.approval}</p>}
         {paragraphs(type.intro).map((p) => (
           <p>{p}</p>
         ))}
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Typeface</th>
-            <th scope="col">Use</th>
-          </tr>
-        </thead>
-        <tbody>
-          {type.families.map(([family, use]) => (
-            <tr>
-              <th scope="row">{family}</th>
-              <td>{use}</td>
-            </tr>
+      <div class="body">
+        <ul class="fonts">
+          {type.fonts.map((f) => (
+            <li class:list={['font', f.sample]}>
+              <span class="font-name">{f.name}</span>
+              {f.sample && (
+                <span class="sample" aria-hidden="true">
+                  Aa Bb 123
+                </span>
+              )}
+              <span class="role">{f.use}</span>
+              <a href={f.href}>
+                Get {f.name}
+                <span class="visually-hidden"> (Google Fonts)</span>
+              </a>
+            </li>
           ))}
-        </tbody>
-      </table>
-      <h3>{type.canva.heading}</h3>
-      <p class="text">{type.canva.intro}</p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Brand font</th>
-            <th scope="col">In Canva</th>
-            <th scope="col">Use</th>
-          </tr>
-        </thead>
-        <tbody>
-          {type.canva.rows.map(([font, canva, use]) => (
-            <tr>
-              <th scope="row">{font}</th>
-              <td>{canva}</td>
-              <td>{use}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p class="text muted">{type.canva.note}</p>
+        </ul>
+        {type.notes.map((n) => (
+          <p class="note">{n}</p>
+        ))}
+      </div>
     </section>
 
-    {/* Emphasis */}
     <section class="part" id={emphasis.id} aria-labelledby={`${emphasis.id}-h`}>
-      <h2 id={`${emphasis.id}-h`}>{emphasis.heading}</h2>
-      {emphasis.approval && <p class="tk">{emphasis.approval}</p>}
-      <div class="text">
+      <div class="side">
+        <h2 id={`${emphasis.id}-h`}>{emphasis.heading}</h2>
+        {emphasis.approval && <p class="tk">{emphasis.approval}</p>}
         {paragraphs(emphasis.intro).map((p) => (
           <p>{p}</p>
         ))}
       </div>
-      <ul class="rules">
-        {emphasis.rules.map((r) => (
-          <li>{r}</li>
-        ))}
-      </ul>
-      <div class="pair">
-        <figure class="card example">
-          <p>
-            {analogEx.before}
-            <mark>{analogEx.mark}</mark>
-            {analogEx.after}
-          </p>
-          <figcaption>Analog: the highlighter</figcaption>
-        </figure>
-        <figure class="window example" data-theme="digital">
-          <div class="window-body">
-            <p>
-              {digitalEx.before}
-              <span class="selected">{digitalEx.mark}</span>
-              {digitalEx.after}
-            </p>
-            <figcaption>Digital: selected text</figcaption>
-          </div>
-        </figure>
+      <div class="body examples">
+        <p class="example paper">
+          {paperBefore}
+          <mark class="highlighter">{paperMark}</mark>
+          {paperAfter}
+        </p>
+        <p class="example screen" data-theme="digital">
+          {screenBefore}
+          <mark class="selected">{screenMark}</mark>
+          {screenAfter}
+        </p>
       </div>
     </section>
 
-    {/* Tagline */}
-    <section class="part" id={tagline.id} aria-labelledby={`${tagline.id}-h`}>
-      <h2 id={`${tagline.id}-h`}>{tagline.heading}</h2>
-      {tagline.approval && <p class="tk">{tagline.approval}</p>}
-      <p class="tagline">
-        <span class="tagline-analog">{taglineAnalog}</span>{' '}
-        <span class="tagline-digital" data-theme="digital">
-          {taglineDigital}
-        </span>
-      </p>
-      <div class="text">
-        {paragraphs(tagline.intro).map((p) => (
+    <section class="part" id={objects.id} aria-labelledby={`${objects.id}-h`}>
+      <div class="side">
+        <h2 id={`${objects.id}-h`}>{objects.heading}</h2>
+        {objects.approval && <p class="tk">{objects.approval}</p>}
+        {paragraphs(objects.intro).map((p) => (
           <p>{p}</p>
         ))}
       </div>
-      <ul class="rules">
-        {tagline.rules.map((r) => (
-          <li>{r}</li>
-        ))}
-      </ul>
-    </section>
-
-    {/* Words */}
-    <section class="part" id={words.id} aria-labelledby={`${words.id}-h`}>
-      <h2 id={`${words.id}-h`}>{words.heading}</h2>
-      {words.approval && <p class="tk">{words.approval}</p>}
-      <div class="text">
-        {paragraphs(words.intro).map((p) => (
-          <p>{p}</p>
-        ))}
-      </div>
-      <ul class="rules">
-        {words.rules.map((r) => (
-          <li>{r}</li>
-        ))}
-      </ul>
-      <p class="intent">{words.intentLine}</p>
-    </section>
-
-    {/* Imagery */}
-    <section class="part" id={imagery.id} aria-labelledby={`${imagery.id}-h`}>
-      <h2 id={`${imagery.id}-h`}>{imagery.heading}</h2>
-      {imagery.approval && <p class="tk">{imagery.approval}</p>}
-      <div class="text">
-        {paragraphs(imagery.intro).map((p) => (
-          <p>{p}</p>
-        ))}
-      </div>
-      <ul class="rules">
-        {imagery.rules.map((r) => (
-          <li>{r}</li>
+      <ul class="body objects">
+        {objects.items.map((o) => (
+          <li>
+            <div class="stage" aria-hidden="true">
+              {o.kind === 'index-card' && (
+                <div class="index-card">
+                  <span class="card-title">For teachers</span>
+                </div>
+              )}
+              {o.kind === 'file-folder' && (
+                <div class="folder">
+                  <span class="folder-tab">lesson 1</span>
+                  <span class="folder-body">
+                    <span class="sheet" />
+                  </span>
+                </div>
+              )}
+              {o.kind === 'keycap' && (
+                <div class="keys" data-theme="digital">
+                  <span class="key">index</span>
+                  <span class="key">esc</span>
+                </div>
+              )}
+              {o.kind === 'window' && (
+                <div class="window" data-theme="digital">
+                  <span class="window-bar">valleyview</span>
+                  <span class="window-body">&gt; apply</span>
+                </div>
+              )}
+            </div>
+            <span class="object-name">{o.name}</span>
+            <span class="role">{o.where}</span>
+          </li>
         ))}
       </ul>
     </section>
 
-    {/* Making things */}
-    <section class="part" id={making.id} aria-labelledby={`${making.id}-h`}>
-      <h2 id={`${making.id}-h`}>{making.heading}</h2>
-      {making.approval && <p class="tk">{making.approval}</p>}
-      <div class="text">
-        {paragraphs(making.intro).map((p) => (
+    <section class="part" id={share.id} aria-labelledby={`${share.id}-h`}>
+      <div class="side">
+        <h2 id={`${share.id}-h`}>{share.heading}</h2>
+        {share.approval && <p class="tk">{share.approval}</p>}
+        {paragraphs(share.intro).map((p) => (
           <p>{p}</p>
         ))}
       </div>
-      <ol class="rules steps">
-        {making.steps.map((s) => (
-          <li>{s}</li>
-        ))}
-      </ol>
-      <h3>{making.social.heading}</h3>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Platform</th>
-            <th scope="col">Post</th>
-            <th scope="col">Pixels</th>
-          </tr>
-        </thead>
-        <tbody>
-          {making.social.rows.map(([platform, post, size]) => (
-            <tr>
-              <th scope="row">{platform}</th>
-              <td>{post}</td>
-              <td class="code">{size}</td>
-            </tr>
+      <div class="body">
+        <h3>Two things we do ask</h3>
+        <ul class="asks">
+          {share.asks.map((a) => (
+            <li>{a}</li>
           ))}
-        </tbody>
-      </table>
+        </ul>
+        <p class:list={['contact', { tk: isPlaceholder(share.contact) }]}>
+          {share.contact}
+        </p>
+      </div>
     </section>
 
-    {/* Suggest a change */}
-    <section class="part" id={change.id} aria-labelledby={`${change.id}-h`}>
-      <h2 id={`${change.id}-h`}>{change.heading}</h2>
-      {change.approval && <p class="tk">{change.approval}</p>}
-      <div class="text">
-        {paragraphs(change.intro).map((p) => (
-          <p>{p}</p>
-        ))}
-      </div>
-      <p class:list={['text', { tk: isPlaceholder(change.how) }]}>
-        {change.how}
-      </p>
-    </section>
+    <p class="version">Design system v{brandPage.version}</p>
   </article>
 </BaseLayout>
 
@@ -485,323 +269,315 @@ const taglineDigital = brand.tagline.slice(splitAt).trim();
     margin: 0;
   }
 
-  .version,
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .jump a {
+    color: var(--color-text);
+    text-underline-offset: 0.2em;
+  }
+
   .tk,
   .code,
+  .version,
   .window-bar,
-  figcaption {
+  .window-body {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
   }
 
-  .version,
   .tk,
-  .muted,
-  figcaption {
+  .note,
+  .role,
+  .version {
     color: var(--color-text-muted);
   }
 
-  .version {
-    margin: var(--space-4) 0 0;
-  }
-
-  .tk {
-    margin: 0 0 var(--space-4);
-  }
-
-  .contents {
-    margin-block-start: var(--space-6);
-  }
-
-  .contents h2 {
-    margin: 0 0 var(--space-2);
-    font-size: var(--text-lg);
-  }
-
-  .contents ol {
-    columns: 14rem auto;
-    gap: var(--space-6);
-    margin: 0;
-    padding-inline-start: var(--space-5);
-  }
-
+  /* Heading and intro on the left, the content on the right. */
   .part {
+    display: grid;
+    gap: var(--space-5) var(--space-8);
     padding-block: var(--space-7);
     border-block-start: var(--border-width) solid var(--color-border);
+    scroll-margin-block-start: var(--space-8);
   }
 
-  .part h2 {
+  .side h2 {
     margin: 0 0 var(--space-2);
   }
 
-  h3 {
-    margin: var(--space-6) 0 var(--space-3);
-    font-size: var(--text-lg);
-  }
-
-  .text,
-  .rules {
+  .side p {
+    margin: 0 0 var(--space-4);
     max-inline-size: var(--width-prose);
   }
 
-  .text p,
-  p.text {
-    margin: 0 0 var(--space-4);
+  .body {
+    min-inline-size: 0;
   }
 
-  .rules {
-    margin: 0 0 var(--space-4);
-    padding-inline-start: var(--space-5);
+  h3 {
+    margin: 0;
+    font-size: var(--text-lg);
   }
 
-  .rules li + li {
-    margin-block-start: var(--space-2);
+  .note {
+    margin: var(--space-1) 0 var(--space-4);
   }
 
-  .pair,
-  .columns {
+  /* Logos */
+  .family + .family {
+    margin-block-start: var(--space-7);
+  }
+
+  .tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: var(--space-6);
-    margin-block: var(--space-5);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
+    margin-block-end: var(--space-2);
   }
 
-  .columns > div > h3:first-child {
-    margin-block-start: 0;
+  /* Colour */
+  .swatches,
+  .fonts,
+  .objects {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  /* An index card on paper: the Analog object. */
-  .card {
+  .swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .swatches li,
+  .objects li,
+  .font {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .chip {
+    block-size: 7rem;
+    margin-block-end: var(--space-2);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    print-color-adjust: exact;
+  }
+
+  .swatch-name,
+  .font-name,
+  .object-name {
+    font-weight: var(--font-weight-bold);
+  }
+
+  /* Type */
+  .fonts {
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    margin-block-end: var(--space-5);
+  }
+
+  .font {
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .font-name {
+    font-size: var(--text-lg);
+  }
+
+  .sample {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+  }
+
+  .mono .sample {
+    font-family: var(--font-mono);
+  }
+
+  .font a {
+    margin-block-start: auto;
+    padding-block-start: var(--space-2);
+    color: var(--color-text);
+    text-underline-offset: 0.2em;
+  }
+
+  /* Emphasis */
+  .examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-5);
+    align-content: start;
+  }
+
+  .example {
     margin: 0;
     padding: var(--space-5);
     border: var(--border-width) solid var(--color-border);
-    border-block-start: var(--focus-width) solid var(--color-marker);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-xl);
+    print-color-adjust: exact;
+  }
+
+  .example.paper {
     background: var(--color-card);
   }
 
-  /* A window on navy: the Digital object. */
+  mark {
+    color: var(--color-on-highlight);
+  }
+
+  .highlighter {
+    padding: 0.05em 0.2em;
+    border-radius: 0.3em 0.15em 0.35em 0.2em;
+    background: var(--color-highlight);
+  }
+
+  .selected {
+    background: var(--color-accent);
+  }
+
+  /* Objects */
+  .objects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    margin-block-end: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    print-color-adjust: exact;
+  }
+
+  .index-card {
+    inline-size: 80%;
+    aspect-ratio: 5 / 3;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background:
+      linear-gradient(var(--color-red), var(--color-red)) left 1rem top 2.4rem /
+        calc(100% - 2rem) 2px no-repeat,
+      repeating-linear-gradient(
+        transparent 0 1.1rem,
+        var(--color-card-rule) 1.1rem calc(1.1rem + 1px)
+      ),
+      var(--color-card);
+    background-position-y: 0, 0.75rem, 0;
+  }
+
+  .card-title {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .folder {
+    display: flex;
+    flex-direction: column;
+    inline-size: 80%;
+  }
+
+  .folder-tab {
+    align-self: flex-start;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    background: var(--color-navy);
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .folder-body {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 2 / 1;
+    border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md);
+    background: var(--color-navy);
+  }
+
+  .sheet {
+    inline-size: 70%;
+    block-size: 70%;
+    border-radius: var(--radius-sm);
+    background:
+      repeating-linear-gradient(
+        transparent 0 0.6rem,
+        var(--color-card-rule) 0.6rem calc(0.6rem + 1px)
+      ),
+      var(--color-card);
+  }
+
+  .keys {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .key {
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-width) solid var(--color-key-edge);
+    border-block-start-color: var(--color-key-edge-top);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: 0 4px 0 var(--color-key-lip);
+    font-family: var(--font-mono);
+  }
+
   .window {
-    margin: 0;
+    display: flex;
+    flex-direction: column;
+    inline-size: 85%;
     overflow: hidden;
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-lg);
   }
 
   .window-bar {
-    margin: 0;
-    padding: var(--space-1) var(--space-4);
+    padding: var(--space-1) var(--space-3);
     background: var(--color-surface);
     color: var(--color-label);
   }
 
   .window-body {
-    padding: var(--space-5);
+    padding: var(--space-4) var(--space-3);
   }
 
-  .card h3,
-  .window h3 {
-    margin: 0 0 var(--space-3);
+  /* Make something */
+  .asks {
+    margin: var(--space-3) 0 var(--space-5);
+    padding-inline-start: var(--space-5);
+    max-inline-size: var(--width-prose);
   }
 
-  dl {
-    display: grid;
-    gap: var(--space-2);
-    margin: 0;
-  }
-
-  dl div {
-    display: grid;
-    grid-template-columns: 7rem 1fr;
-    gap: var(--space-3);
-  }
-
-  dt {
-    font-weight: var(--font-weight-bold);
-  }
-
-  dd {
-    margin: 0;
-  }
-
-  .clear-space {
-    margin: 0 0 var(--space-4);
-  }
-
-  .clear-space svg {
-    display: block;
-    inline-size: min(100%, 26rem);
-    block-size: auto;
-    background: var(--color-bg);
-  }
-
-  .zone {
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-width: 2;
-    stroke-dasharray: 8 6;
-  }
-
-  figcaption {
+  .asks li + li {
     margin-block-start: var(--space-2);
   }
 
-  table {
-    inline-size: 100%;
-    max-inline-size: 52rem;
-    margin-block-end: var(--space-4);
-    border-collapse: collapse;
-  }
-
-  th,
-  td {
-    padding: var(--space-2) var(--space-3) var(--space-2) 0;
-    border-block-end: var(--border-width) solid var(--color-border);
-    text-align: start;
-    vertical-align: top;
-  }
-
-  thead th {
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-
-  .signature {
-    max-inline-size: var(--width-prose);
-    margin-block: var(--space-5);
-    padding: var(--space-4) var(--space-5);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-  }
-
-  .signature p {
-    margin: 0 0 var(--space-2);
-  }
-
-  .signature code {
-    font-family: var(--font-mono);
-    font-size: var(--text-code);
-    overflow-wrap: anywhere;
-  }
-
-  .groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-    gap: var(--space-7) var(--space-6);
-    margin: var(--space-6) 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .group h3 {
-    margin: var(--space-4) 0 var(--space-1);
-  }
-
-  .group-use {
-    margin: 0 0 var(--space-3);
-  }
-
-  /* Each logo on the ground it is made for. Digital grounds are navy
-     panels on the paper page. */
-  .preview {
-    block-size: 11rem;
-    padding: var(--space-5);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-md);
-  }
-
-  .preview img {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: contain;
-  }
-
-  .swatches {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: var(--space-5);
-    margin: var(--space-5) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .swatches li {
-    display: grid;
-    align-content: start;
-    gap: var(--space-1);
-  }
-
-  .chip {
-    display: block;
-    block-size: 6rem;
-    margin-block-end: var(--space-2);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-md);
-  }
-
-  .swatch-name {
-    font-weight: var(--font-weight-bold);
-  }
-
-  .code {
-    color: var(--color-text-muted);
-  }
-
-  .example p {
+  .contact {
     margin: 0;
-    font-size: var(--text-xl);
   }
 
-  /* Selected text: a crisp lime block, hard edges. */
-  .selected {
-    background: var(--color-highlight);
-    color: var(--color-on-highlight);
+  .version {
+    margin: 0;
+    padding-block: var(--space-5) var(--space-7);
+    border-block-start: var(--border-width) solid var(--color-border);
   }
 
-  .tagline {
-    margin: var(--space-5) 0 var(--space-6);
-    font-size: var(--text-2xl);
-    font-weight: var(--font-weight-bold);
-    letter-spacing: var(--tracking-display);
-    line-height: var(--leading-tight);
-  }
-
-  .tagline span {
-    display: block;
-    padding: var(--space-5);
-    border-radius: var(--radius-md);
-  }
-
-  .tagline-analog {
-    border: var(--border-width) solid var(--color-border);
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
-  }
-
-  .tagline-digital {
-    border-start-start-radius: 0;
-    border-start-end-radius: 0;
-  }
-
-  /* The cursor ends the tagline. Still, so nothing blinks. */
-  .tagline-digital::after {
-    content: '';
-    display: inline-block;
-    inline-size: var(--cursor-width);
-    block-size: var(--cursor-height);
-    margin-inline-start: var(--cursor-gap);
-    border-radius: var(--radius-sm);
-    background: var(--color-signal);
-    vertical-align: var(--cursor-drop);
-  }
-
-  /* An intent line: lowercase mono in pen red, on the paper ground only. */
-  .intent {
-    margin: var(--space-4) 0 0;
-    color: var(--color-label);
-    font-family: var(--font-mono);
+  .print-only {
+    display: none;
   }
 
   .visually-hidden {
@@ -813,26 +589,24 @@ const taglineDigital = brand.tagline.slice(splitAt).trim();
     white-space: nowrap;
   }
 
-  @media (width < 48rem) {
-    .intro {
-      padding-block-start: var(--space-7);
-    }
-
-    .lede {
-      font-size: var(--text-lg);
-    }
-
-    dl div {
-      grid-template-columns: 1fr;
-      gap: 0;
+  /* Four across where there is room: one row per logo family. */
+  @media (width >= 48rem) {
+    .tiles,
+    .swatches,
+    .objects {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
-  /*
-   * Print, for a shareable PDF of the guide: no site header (with the
-   * transect), footer or skip link; each section starts a new page; colours
-   * print as they look on screen.
-   */
+  @media (width >= 64rem) {
+    .part {
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    }
+  }
+
+  /* Print: a short PDF with no header, footer, transect or skip link. Each
+     section starts a page, and the download controls give way to one
+     address for the files. */
   @media print {
     @page {
       margin: 16mm;
@@ -848,8 +622,8 @@ const taglineDigital = brand.tagline.slice(splitAt).trim();
       padding: 0;
     }
 
-    /* Smaller type, and the near-white card ground, so the PDF's white
-       page margins don't frame a beige box. Previews keep their grounds. */
+    /* Smaller type, and the near-white card ground, so the PDF's white page
+       margins don't frame a beige box. Previews keep their grounds. */
     :global(html) {
       font-size: 87.5%;
     }
@@ -861,23 +635,7 @@ const taglineDigital = brand.tagline.slice(splitAt).trim();
 
     .guide,
     .guide * {
-      -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
-    }
-
-    .intro {
-      padding-block-start: 0;
-    }
-
-    .contents a {
-      color: var(--color-text);
-      text-decoration: none;
-    }
-
-    .part {
-      break-before: page;
-      padding-block-start: 0;
-      border: 0;
     }
 
     h2,
@@ -885,24 +643,41 @@ const taglineDigital = brand.tagline.slice(splitAt).trim();
       break-after: avoid;
     }
 
-    .card,
-    .window,
-    figure,
-    tr,
-    .group,
-    .swatches li,
-    .rules li,
-    .signature,
-    .tagline {
+    .intro {
+      padding-block: 0 var(--space-5);
+    }
+
+    .jump {
+      display: none;
+    }
+
+    .print-only {
+      display: block;
+      margin: var(--space-4) 0 0;
+      font-family: var(--font-mono);
+    }
+
+    .part {
+      grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+      gap: var(--space-6);
+      padding-block: 0;
+      border: 0;
+    }
+
+    .part + .part {
+      break-before: page;
+    }
+
+    .version {
+      border: 0;
+    }
+
+    .family {
       break-inside: avoid;
     }
 
-    .groups {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .preview {
-      block-size: 7rem;
+    .tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>
