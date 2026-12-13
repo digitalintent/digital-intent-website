@@ -338,7 +338,7 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
 
   .tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6) var(--space-4);
     margin-block-end: var(--space-2);
   }
@@ -355,7 +355,7 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
   }
 
   .swatches {
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .swatches li,
@@ -449,7 +449,7 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
 
   /* Objects */
   .objects {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .stage {
@@ -587,6 +587,15 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  /* Four across where there is room: one row per logo family. */
+  @media (width >= 48rem) {
+    .tiles,
+    .swatches,
+    .objects {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   @media (width >= 64rem) {
