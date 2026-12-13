@@ -58,7 +58,9 @@ export const brand = {
   placeholder: false,
   name,
   shortName: 'Digital Intent',
-  tagline: '[TK: tagline, from the brand work]',
+  // Fixed words, free layout (design system v2.0). Never shorten or reword it.
+  tagline:
+    'Every student learns how the natural world works. What about the digital one?',
   domain: 'digitalintent.ca',
   email: 'helloworld@digitalintent.ca',
   valleyviewEmail: 'valleyview@digitalintent.ca',
