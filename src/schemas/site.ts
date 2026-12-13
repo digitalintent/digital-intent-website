@@ -55,8 +55,6 @@ export const siteSchema = z
       text: z.string().min(1),
       link: internalLink,
     }),
-    /** Footer sentence before the list of starting regions. */
-    regionsIntro: z.string().min(1),
     /** Short licence line at the foot of every page. */
     licence: z.string().min(1),
     /** Credit for the map data drawn in the header and footer (data/map/README.md). */
