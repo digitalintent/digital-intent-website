@@ -347,6 +347,14 @@ const stops = site.nextPath
     white-space: nowrap;
   }
 
+  /* One column: close Next path with a line under its last row. In two
+     columns the acknowledgement's top line does this. */
+  @media (width < 64rem) {
+    .next-path ul {
+      border-block-end: var(--border-width) solid var(--color-border);
+    }
+  }
+
   /* Two columns: Next path then the acknowledgement on the left; who we
      are then the footer links on the right. */
   @media (width >= 64rem) {
