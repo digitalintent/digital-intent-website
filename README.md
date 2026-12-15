@@ -10,6 +10,7 @@ Built with [Astro](https://astro.build), deployed as static files to Cloudflare.
 - [`AGENTS.md`](AGENTS.md): instructions for AI agents (and a useful summary for humans)
 - [`docs/decisions/`](docs/decisions/): decisions and why we made them
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): how to propose and review changes
+- [`docs/investigating-errors.md`](docs/investigating-errors.md): how to check which requests to the live site fail
 
 ## Local development
 
