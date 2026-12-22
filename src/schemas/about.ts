@@ -6,8 +6,8 @@ import { importedImageSchema } from './image';
 /**
  * A paragraph with an optional highlighted phrase (the lime highlighter) and
  * an optional linked phrase. Each phrase must appear once in the text, and the
- * two must not overlap. `{regions}` in the text is replaced with the starting
- * regions from src/brand/brand.config.ts.
+ * two must not overlap. `{name}` and `{regions}` in the text are replaced with
+ * the legal name and starting regions from src/brand/brand.config.ts.
  */
 const paragraphSchema = z
   .strictObject({
@@ -66,6 +66,11 @@ export const aboutSchema = z.strictObject({
   howWeWork: sectionSchema,
   /** How we started. Comes after "How we work". */
   story: sectionSchema,
+  /** Legal status, last on the page. The numbers come from content/organization.ts. */
+  registration: sectionSchema.extend({
+    incorporationLabel: z.string().min(1),
+    businessLabel: z.string().min(1),
+  }),
 });
 
 export type About = z.infer<typeof aboutSchema>;

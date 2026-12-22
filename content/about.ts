@@ -3,7 +3,8 @@
 // draft copy and need approval by a person. The values paragraph covers
 // transparency, privacy by default and face-to-face over platform; the
 // ed-tech business model value waits for the funding page (SPEC 7.5). "Our
-// story" is draft copy from the founders' account and needs approval too.
+// story" is draft copy from the founders' account and needs approval too, as
+// does "Registration".
 import campusAvenue from '../src/assets/photos/campus-avenue-autumn.jpg';
 import { aboutSchema } from '../src/schemas/about';
 
@@ -45,5 +46,18 @@ export const about = aboutSchema.parse({
         },
       },
     ],
+  },
+  registration: {
+    heading: 'Registration',
+    paragraphs: [
+      {
+        text: '{name} is a registered nonprofit society in British Columbia.',
+      },
+      {
+        text: 'We are remote first, and our registered address is a private one. We don’t publish it here, to protect our directors’ personal information.',
+      },
+    ],
+    incorporationLabel: 'BC incorporation number',
+    businessLabel: 'Business number',
   },
 });
