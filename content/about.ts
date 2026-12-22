@@ -54,7 +54,7 @@ export const about = aboutSchema.parse({
         text: '{name} is a registered nonprofit society in British Columbia.',
       },
       {
-        text: 'We are remote first. If you would like to mail us something, contact us and we will send you our address.',
+        text: 'We are a remote first organization, spread across a number of cities. If you would like to mail us something, please reach out to us by email for our current mailing and office address.',
         link: { text: 'contact us', href: '/contact/' },
       },
     ],
