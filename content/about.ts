@@ -54,7 +54,8 @@ export const about = aboutSchema.parse({
         text: '{name} is a registered nonprofit society in British Columbia.',
       },
       {
-        text: 'We are remote first, and our registered address is a private one. We don’t publish it here, to protect our directors’ personal information.',
+        text: 'We are remote first. If you would like to mail us something, contact us and we will send you our address.',
+        link: { text: 'contact us', href: '/contact/' },
       },
     ],
     incorporationLabel: 'BC incorporation number',
