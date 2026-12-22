@@ -55,7 +55,7 @@ export const about = aboutSchema.parse({
       },
       {
         text: 'We are a remote first organization, spread across a number of cities. If you would like to mail us something, please reach out to us by email for our current mailing and office address.',
-        link: { text: 'contact us', href: '/contact/' },
+        link: { text: 'reach out to us by email', href: '/contact/' },
       },
     ],
     incorporationLabel: 'BC incorporation number',
