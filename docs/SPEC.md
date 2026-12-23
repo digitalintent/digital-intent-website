@@ -184,6 +184,7 @@ Sections, in order (teachers above Valleyview is a preference, not settled; D30)
 - The four pillars in their board-voted wording (section 2), which serves as each pillar's one-line definition.
 - Values and how we work (remote-first, in person by choice, three starting regions, province-wide in scope).
 - Our story: how and why we started, after how we work.
+- Registration, last on the page: that we are a registered nonprofit society in BC, with the incorporation number and business number. The registered address is not published on the site or in this repository (rule 9). The section invites anyone who wants to mail us something to ask for it through the Contact page.
 
 ### 7.3 Our team (`/team`) Phase 1
 
