@@ -146,6 +146,7 @@ src/brand/
   fonts/            # font files and their licences
 public/brand/
   logo.svg, logo-mark.svg, favicon.svg, og-default.png
+  downloads/        # public logo downloads; file names never change (hotlinked)
 ```
 
 Rules:
@@ -168,7 +169,7 @@ Home walks the visitor through full-width sections, each with its own job and ca
 
 Sections, in order (teachers above Valleyview is a preference, not settled; D30):
 
-1. **Hero**, above the fold. Says who we are and carries the bridge idea: we connect technology and education, two groups with competing interests. Two primary calls to action (D4): one for teachers (`/teachers`, D26) and one for students and parents, linking to `/valleyview`. A Grade 12 student or parent looking for the grant must find it immediately. Image slots for original BC photography (an idea to explore: bridges in Kamloops, Vancouver and Victoria).
+1. **Hero**, above the fold. Says who we are and carries the bridge idea: we connect technology and education, two groups with competing interests. Two primary calls to action (D4): one for teachers (`/teachers`, D26) and one for students and parents, linking to `/valleyview`. A Grade 12 student or parent looking for the grant must find it immediately. Beside them, a classroom whiteboard holds a print of a bridge from each starting region, in original BC photography (design system v2.1).
 2. **Problem statement.** Why we exist, before the mission.
 3. **What we do: the mission and the four pillars**, linking to About. No goals on Home. On Home the pillars are headed "What we focus on", and each shows one thing live now and one in the works. Wider screens: the pillars as a stack of index cards that stays in view and changes as you scroll past each one's items. Phones: the four cards, each opening in place. Without JavaScript, all four pillars show as a plain list.
 4. **BC map.** Its own section below the fold, not merged with the pillars. Shows the province with Victoria, Vancouver and Kamloops highlighted as where we start. Copy says we are a BC organization and BC is our mandate, so the starting regions do not read as our boundary (section 2). Built on the province outline from #23; weight budget per #16. The map is not permanently on screen.
@@ -321,11 +322,11 @@ Fixed regardless of stack:
 ### 8.2 Look, feel and motion
 
 - Approachable, active and unique. The site should feel alive and clearly from BC.
-- How BC shows up in the brand is open (D25). Design research (R5) explores this before the brand pass. The BC map will have a place on the site, and visitors should be able to control or hide it. It is not decided as the core brand element.
+- How BC shows up in the brand is open (D25). Design research (R5) explores this before the brand pass. The BC map will have a place on the site, and visitors should be able to control or hide it. It is not decided as the core brand element. The design system draws one map three ways: the atlas (Analog, on Home and Team), the natural map (Analog, on the Indigenous outreach page) and the tool map (Digital, for future tools).
 - Teaching through the site: every page should teach something, to every kind of visitor, without asking them to do extra work. It should serve beginners and experts at once.
   - Page receipt (stretch goal for launch): a footer element showing what the page loaded and how big it was. A possible running total for the visit is held in memory only, never stored or sent (rule 2). Scoped in its own issue.
   - Post-MVP: info icons beside UI patterns (for example the hero) that, on hover or keyboard focus, outline the component and explain what it is and why sites use it.
-- "Next path" in the footer continues the reader's path: at most two links to other pages, leaving out the current one (`nextStops` in `content/site.ts`).
+- "Next path" in the footer continues the reader's path: at most two links to other pages, leaving out the current one (`nextPath` in `content/site.ts`).
 - Motion is part of the identity, under these limits:
   - Every animation respects `prefers-reduced-motion` with a still alternative.
   - Motion never delays or hides content. Text is readable at first paint.

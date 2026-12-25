@@ -126,7 +126,7 @@ export const home = homeSchema.parse({
             text: 'Built the way we think technology should be: open source, transparent and accessible. Anyone can read the code that runs it.',
             cta: {
               label: 'See the code',
-              href: 'https://github.com/rmcilwain6/digital-intent-website',
+              href: 'https://github.com/digitalintent/digital-intent-website',
             },
           },
           next: {
