@@ -1,8 +1,8 @@
 # 0005: Two worlds replace light and dark mode
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-21
-- Deciders: [TK: Reed McIlwain and Nicole Peverley approve in the pull request]
+- Deciders: Reed McIlwain, Nicole Peverley
 - Spec references: section 6, section 8.2, T7, D10, rule 2
 
 ## Context

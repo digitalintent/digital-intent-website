@@ -45,7 +45,7 @@ export const siteSchema = z
       .min(1),
     footerNav: z.array(internalLink).min(1),
     /** Footer links that continue the reader's path. The current page is left out. */
-    nextStops: z.array(nextStop).min(1),
+    nextPath: z.array(nextStop).min(1),
     /**
      * Short land acknowledgement on every page, linking to the Indigenous
      * outreach page, which holds the full one (decision record 0007). Needs
