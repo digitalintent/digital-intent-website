@@ -212,11 +212,13 @@ const stops = site.nextPath
     font-size: var(--text-code);
   }
 
-  /* The logo with the email and social links beside it. */
+  /* The logo with the email and social links beside it, or below it where
+     the email doesn't fit on one line. */
   .identity {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-5);
+    gap: var(--space-3) var(--space-5);
   }
 
   /* Phones: the stacked wordmark. */
@@ -245,11 +247,8 @@ const stops = site.nextPath
 
   .contact {
     display: flex;
-    flex: 1 1 auto;
     flex-direction: column;
     gap: var(--space-3);
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
   }
 
   .footer-nav {

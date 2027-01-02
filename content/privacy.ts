@@ -12,6 +12,10 @@
 // record 0008), listed under linked. Retention set by Reed, November 30,
 // 2026. Draft by Claude: needs Reed's approval before merge (SPEC 12.5).
 //
+// The social platforms in the footer and Google Fonts on /brand are listed
+// under linked too. Wording approved by Reed, January 2, 2027. Any new outside
+// service the site links to needs an entry there (SPEC 7.7).
+//
 // Page view counting (D7) is a stretch goal and not built, so it is not
 // mentioned. If it ships (#17), add it here before it goes live: the tool and
 // where it is based under services, what it counts under collects, and a
@@ -22,7 +26,7 @@
 import { privacySchema } from '../src/schemas/privacy';
 
 export const privacy = privacySchema.parse({
-  lastUpdated: 'November 30, 2026',
+  lastUpdated: 'January 2, 2027',
   collects: {
     heading: 'What this site collects',
     paragraphs: [
@@ -126,6 +130,40 @@ export const privacy = privacySchema.parse({
         notice: {
           label: 'Privacy notice',
           href: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
+        },
+      },
+      {
+        when: 'If you visit us on Facebook or Instagram',
+        name: 'Facebook and Instagram',
+        description:
+          'Our footer links to our pages on Facebook and Instagram, which are both owned by Meta. Nothing loads from Meta until you follow a link. Once you do, Meta collects some information about you, even if you do not have an account. If you message us there, we can read your message, but Meta stores it.',
+        stored:
+          'Meta, in the United States, Ireland, Denmark, Sweden and other countries.',
+        notice: {
+          label: 'Meta privacy policy',
+          href: 'https://www.facebook.com/privacy/policy/',
+        },
+      },
+      {
+        when: 'If you visit us on LinkedIn',
+        name: 'LinkedIn',
+        description:
+          'Our footer links to our page on LinkedIn, which is owned by Microsoft. Nothing loads from LinkedIn until you follow the link. Once you do, LinkedIn can collect information about your device, even if you do not have an account. If you message us there, we can read your message, but LinkedIn stores it.',
+        stored: 'LinkedIn, in the United States and other countries.',
+        notice: {
+          label: 'LinkedIn privacy policy',
+          href: 'https://www.linkedin.com/legal/privacy-policy',
+        },
+      },
+      {
+        when: 'If you download our fonts',
+        name: 'Google Fonts',
+        description:
+          'Our brand guide links to the two fonts we use on Google Fonts. This site does not load its fonts from Google. If you follow a link, Google can collect information about your browser and device, even if you are not signed in.',
+        stored: 'Google, on servers around the world.',
+        notice: {
+          label: 'Google privacy policy',
+          href: 'https://policies.google.com/privacy',
         },
       },
     ],
