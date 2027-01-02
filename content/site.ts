@@ -64,7 +64,6 @@ export const site = siteSchema.parse({
       href: '/indigenous-outreach/',
     },
   },
-  regionsIntro: 'We work across British Columbia. We are starting in',
   licence: 'Code MIT · writing CC BY 4.0',
   // Credit for maps that draw school districts (Home, Team). The footer
   // carries mapCredit on every page.
