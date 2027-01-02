@@ -23,9 +23,8 @@ const fileName = z.string().regex(/^[a-z0-9-]+\.(svg|png)$/);
 
 /**
  * One version of a logo, shown on the ground it is made for, with its files.
- * The first SVG is the preview. The Download button gives the largest PNG;
- * the menu beside it lists every file with its format and size, read from
- * the file at build.
+ * The first SVG is the preview. Each file gets a plain download link with its
+ * format and, for a PNG, its width, read from the file at build.
  */
 const logoVersion = z.strictObject({
   /** Short, e.g. "Colour, for light backgrounds". */
