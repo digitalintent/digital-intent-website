@@ -152,7 +152,7 @@ The public logo set from the design system, served at `https://digitalintent.ca/
 | `icon-mono-black.svg`, `-white.svg`, `-192.png`, `-512.png`                            | Icon, one colour: the letters are cut out of the square        |
 | `full-name-analog.svg`, `full-name-mono-black.svg`, and their `-1200.png`, `-2400.png` | Full name, Digital Intent Learning Society: letterheads, forms |
 
-The number in a PNG's name is its width in pixels. Wordmark PNGs have transparent grounds; icons and squares have solid grounds. On the `/brand` page, Download gives the largest PNG and a menu lists the rest. Every other logo file (the full-name lockup for navy, BC lockup rectangles, BC-as-cursor) stays in the team Drive.
+The number in a PNG's name is its width in pixels. Wordmark PNGs have transparent grounds; icons and squares have solid grounds. On the `/brand` page, each logo has a link to every file. Every other logo file (the full-name lockup for navy, BC lockup rectangles, BC-as-cursor) stays in the team Drive.
 
 The stacked wordmark's `-1200.png` files and the mono stacked and icon files were made in this repo from the colour files (one ink; the icon's letters cut out with a path difference) because the design system's own exports weren't to hand. The full-name `-2400.png` files are the design system's full-size exports; the `-1200.png` files were scaled down from them here. If the design system's files differ, replace these under the same names.
 

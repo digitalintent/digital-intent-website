@@ -1,5 +1,5 @@
 // Build-time helpers for the brand page. They read the logo downloads and the
-// colour tokens from disk, so the page states sizes and hex values that can't
+// colour tokens from disk, so the page states widths and hex values that can't
 // drift from the real files, and the build fails if a download goes missing.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,12 +14,8 @@ export interface DownloadInfo {
   name: string;
   href: string;
   format: 'SVG' | 'PNG';
-  /** "Vector" for SVG, "600 × 153 px" for PNG. */
-  dimensions: string;
   /** Width in pixels for a PNG, 0 for an SVG. */
   width: number;
-  /** e.g. "11 KB". */
-  size: string;
 }
 
 /** Reads a file in public/brand/downloads/, failing the build if it is missing. */
@@ -33,24 +29,21 @@ export function describeDownload(name: string): DownloadInfo {
     );
   }
   const png = name.endsWith('.png');
-  // A PNG's width and height are the two 4-byte numbers after its header.
-  const dimensions = png
-    ? `${bytes.readUInt32BE(16)} × ${bytes.readUInt32BE(20)} px`
-    : 'Vector';
   return {
     name,
     href: `${downloadsPath}${name}`,
     format: png ? 'PNG' : 'SVG',
-    dimensions,
+    // A PNG's width is the first 4-byte number after its header.
     width: png ? bytes.readUInt32BE(16) : 0,
-    size: `${Math.max(1, Math.round(bytes.length / 1024))} KB`,
   };
 }
 
 /** Fails the build if a file in the downloads folder is not on the page. */
 export function checkAllListed(names: readonly string[]): void {
   const listed = new Set(names);
-  const missing = readdirSync(downloadsDir).filter((f) => !listed.has(f));
+  const missing = readdirSync(downloadsDir).filter(
+    (f) => !f.startsWith('.') && !listed.has(f),
+  );
   if (missing.length > 0) {
     throw new Error(
       `Brand downloads not listed in content/brand.ts: ${missing.join(', ')}. Every file in public/brand/downloads/ must be on the page.`,

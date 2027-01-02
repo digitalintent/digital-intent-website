@@ -6,9 +6,8 @@
 // "Brand page: Analog, with Digital examples shown as objects").
 //
 // Each section has its heading on the left and its content on the right on
-// wide screens. Linked from the footer, not the main navigation. The
-// download menus are native disclosures; a small script in LogoTile only
-// closes them on an outside click, a file pick or Escape. Prints to a short
+// wide screens. Linked from the footer, not the main navigation. The logo
+// files are plain links, so the page needs no script. Prints to a short
 // PDF with no header, footer or transect. Copy is in content/brand.ts and
 // changes to it need a person's approval (AGENTS.md).
 import { render } from 'astro:content';
@@ -16,7 +15,7 @@ import { brandPage } from '../../content/brand';
 import { home } from '../../content/home';
 import { Picture } from 'astro:assets';
 import LogoTile from '../components/brand/LogoTile.astro';
-import ObjectCarousel from '../components/brand/ObjectCarousel.astro';
+import ObjectGrid from '../components/brand/ObjectGrid.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { checkAllListed, describeDownload, tokenHex } from '../lib/brand-page';
 import { getPage } from '../lib/pages';
@@ -248,7 +247,7 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
       </div>
       <div class="body">
         <div class="centred">
-          <ObjectCarousel items={objects.items} label={objects.heading} />
+          <ObjectGrid items={objects.items} />
         </div>
       </div>
     </section>
@@ -570,7 +569,7 @@ const downloadsUrl = new URL('/brand/', Astro.site).href.replace(
     block-size: 0.4em;
   }
 
-  /* Objects: the carousel is centred in the space beside the text. */
+  /* Objects: the grid is centred in the space beside the text. */
   .centred {
     display: grid;
     justify-items: center;
