@@ -34,6 +34,7 @@ export const site = siteSchema.parse({
     { label: 'Indigenous outreach', href: '/indigenous-outreach/' },
     { label: 'Contact', href: '/contact/' },
     { label: 'Privacy', href: '/privacy/' },
+    { label: 'Brand guide', href: '/brand/' },
   ],
   // The footer's "Next path": the first two that aren't the current page,
   // so order matters.
